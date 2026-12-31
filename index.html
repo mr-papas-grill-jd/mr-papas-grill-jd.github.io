@@ -272,7 +272,6 @@ h1#nombre{
   width:max-content;
   animation:tickerScroll 28s linear infinite;
 }
-.ticker:hover .ticker-track,.ticker:active .ticker-track{animation-play-state:paused}
 .ticker-item{
   display:inline-flex;
   align-items:center;
@@ -356,6 +355,14 @@ main#menu{
 }
 
 /* ===== Bloque 1: MR CONO (Página 1 de la carta física) ===== */
+.page-title{
+  text-align:center;
+  font-size:clamp(1.7rem,6vw,2.35rem);
+  font-weight:900;
+  letter-spacing:.02em;
+  color:var(--texto);
+  margin:4px 0 -8px;
+}
 .group-block{
   display:flex;
   flex-direction:column;
@@ -669,6 +676,14 @@ section.card.list-card::before{
   columns:2;
   column-gap:22px;
   padding:4px 8px 2px;
+}
+@media(min-width:640px){
+  .chips{columns:3;column-gap:28px;padding:6px 14px 4px}
+}
+section.card.wide-card{
+  max-width:780px;
+  width:100%;
+  margin:0 auto;
 }
 .chip-item{
   break-inside:avoid;
@@ -1106,16 +1121,16 @@ let carta = {
  nombre:"MR PAPAS & GRILL JD", logo:"logo.png", fondoImg:"",
  colores:{fondo:"#212121",texto:"#ffffff",acento:"#e8b423",boton:"#9b0a1e"},
  secciones:[
-  S("Cono Jr",[P("Pechuga a la plancha",20000),P("Lomo de cerdo a la plancha",21000),P("Lomo de cerdo ahumado",22000),P("Carne desmechada",22000)],"Mr Cono: base de papas fritas, queso costeño y papa ripio. Elige 1 proteína, 3 salsas y 1 acompañante.","Adicional $4.000"),
-  S("Cono Strong",[P("Chicharrón al barril",25000,"Fines de semana"),P("Pechuga con verduras salteadas",23000),P("Lomo de cerdo con verduras salteadas",24000),P("Costillas ahumadas",24000,"Fines de semana")],"Incluye la base de Mr Cono, 3 salsas y 1 acompañante.","Adicional $5.000"),
-  S("Salsas",L("Tomate,Mayonesa,Rosada,Tártara,Piña,Cheddar,Maíz dulce,Chipotle,Miel mostaza,BBQ,Ahumada")),
-  S("Acompañantes",L("Queso mozarella,Salchicha ranchera,Chorizo,Butifarra,Maíz tierno,Tocineta,Pico e gallo,Guacamole,Cubos de queso costeño"),"","Adicional $3.000"),
+  S("Cono Jr",[P("Pechuga a la plancha",20000),P("Lomo de cerdo a la plancha",21000),P("Lomo de cerdo ahumado",22000),P("Carne desmechada",22000)],"Mr Cono: base de papas fritas, queso costeño y papa ripio. Elige 1 proteína, 3 salsas y 1 acompañante."),
+  S("Cono Strong",[P("Chicharrón al barril",25000,"Fines de semana"),P("Pechuga con verduras salteadas",23000),P("Lomo de cerdo con verduras salteadas",24000),P("Costillas ahumadas",24000,"Fines de semana")],"Incluye la base de Mr Cono, 3 salsas y 1 acompañante."),
+  S("Acompañantes",L("Queso mozarella,Salchicha ranchera,Chorizo,Butifarra,Maíz tierno,Tocineta,Pico e gallo,Guacamole,Cubos de queso costeño"),"","Adicional $5.000"),
   S("Cono Mexicano ¡Que chille!",[P("Cono Mexicano",27000,"Pechuga enchilada, salchicha suiza, queso costeño, guacamole, pico e gallo, nachos, tocineta, papas fritas, salsas cheddar y chipotle.")]),
   S("Perros calientes",[P("Perro sencillo",6000,"Salchicha, queso, ripio, salsas, verdura."),P("Perro suizo",16000,"Salchicha suiza, queso, ripio, salsas, mozarella"),P("Perro hawaiano",15000,"Salchicha, queso mozarella, tocineta, piña en cubos, ripio, salsas"),P("Perro mexicano",19000,"Salchicha suiza, nachos, guacamole, pico e gallo, salsas, queso")]),
   S("Desgranados",[P("Pollo",23000,"Papas, pechuga, ripio, salsas, queso, maicito, tocineta"),P("Lomo de cerdo",23000,"Papas, lomo, ripio, salsas, queso, maicito, tocineta"),P("4 carnes",26000,"Papas, lomo, pollo, chorizo, butifarra, ripio, salsas, queso, maicito, tocineta")]),
   S("Bowl",[P("Pollo",19000,"Papas, pechuga, ripio, salsas, queso, topping"),P("Lomo de cerdo",20000,"Papas, lomo de cerdo, ripio, salsas, queso, topping"),P("Lomo ahumado",21000,"Papas, lomo ahumado, ripio, salsas, queso, topping")]),
   S("Salchipapas",[P("Salchipapa sencilla",13000,"Papas, salchicha, queso costeño, salsas, lechuga"),P("Salchipapa especial",18000,baseSalchipapa+", pico e gallo, tocineta"),P("Salchiranchera",20000,"Papas, salchicha, ranchera, queso costeño, salsas, maicito, verdura"),P("Salchipollo",20000,"Papas, salchicha, pechuga, queso costeño, salsas, maicito, verdura"),P("Salchisuiza",22000,"Papas, salchicha, suiza, queso costeño, salsas, maicito, verdura")]),
-  S("Picadas",[P("Personal",22000),P("2 personas",35000),P("3 personas",45000),P("4 personas",55000)],"Papas, pollo, lomo de cerdo, butifarra, chorizo, queso costeño, salsas, maicito, pico e gallo")
+  S("Picadas",[P("Personal",22000),P("2 personas",35000),P("3 personas",45000),P("4 personas",55000)],"Papas, pollo, lomo de cerdo, butifarra, chorizo, queso costeño, salsas, maicito, pico e gallo"),
+  S("Salsas",L("Tomate,Mayonesa,Rosada,Tártara,Piña,Cheddar,Maíz dulce,Chipotle,Miel mostaza,BBQ,Ahumada"),"","Adicional $4.000")
  ]
 };
 
@@ -1413,7 +1428,7 @@ function buildSectionCard(s,i,opts={}){
   }
 
   if(esLista){
-    return h("section",{id:"s"+i,className:"card list-card reveal"},
+    return h("section",{id:"s"+i,className:"card list-card reveal"+(opts.wide?" wide-card":"")},
       h("div",{className:"list-icon-top"},h("div",{className:"sec-icon"},foodIcon(s.t))),
       h("div",{className:"sec-head centered"},
         splatIcon(),
@@ -1548,14 +1563,14 @@ function pintar(){
   );
   $("nav").replaceChildren(navInner);
 
-  // Organización exacta a las 2 cartas físicas:
-  // Bloque 1 (MR CONO): cabecera compartida -> [Cono Jr + Salsas | Cono Strong + Acompañantes] -> Cono Mexicano
-  // Bloque 2 (Resto del menú): [Perros + Desgranados + Bowl | Salchipapas + Picadas]
-  // Cualquier sección extra añadida en el editor se muestra abajo en un grid limpio.
+  // Organización solicitada:
+  // "Nuestro Menú" al comienzo -> MR CONO ([Cono Jr | Cono Strong], Acompañantes $5.000, Cono Mexicano $27.000)
+  // -> [Perros + Desgranados + Bowl | Salchipapas + Picadas]
+  // -> Secciones personalizadas si existen -> Salsas ($4.000) al final de toda la carta
   const idx = carta.secciones.map((s,i)=>({s,i}));
   const findIdx = re => idx.find(x=>re.test(x.s.t));
   const used = new Set();
-  const blocks = [];
+  const blocks = [h("h2",{className:"page-title reveal",textContent:"Nuestro Menú"})];
 
   const jr = findIdx(/cono\s*jr/i);
   const strong = findIdx(/cono\s*strong/i);
@@ -1575,24 +1590,20 @@ function pintar(){
     );
 
     const colL = h("div",{className:"pair-col"},
-      buildSectionCard(jr.s,jr.i,{splat:"red",bullet:"mustache",hideNota:true,addonLabel:"Proteína adicional (Cono Jr)"})
+      buildSectionCard(jr.s,jr.i,{splat:"red",bullet:"mustache",hideNota:true,addonLabel:"Adicional"})
     );
     used.add(jr.i);
-    if(salsas){
-      colL.append(buildSectionCard(salsas.s,salsas.i,{addonLabel:"Salsa adicional"}));
-      used.add(salsas.i);
-    }
 
     const colR = h("div",{className:"pair-col"},
-      buildSectionCard(strong.s,strong.i,{splat:"red",bullet:"mustache",hideNota:true,addonLabel:"Proteína adicional (Cono Strong)"})
+      buildSectionCard(strong.s,strong.i,{splat:"red",bullet:"mustache",hideNota:true,addonLabel:"Adicional"})
     );
     used.add(strong.i);
-    if(acomp){
-      colR.append(buildSectionCard(acomp.s,acomp.i,{addonLabel:"Acompañante adicional"}));
-      used.add(acomp.i);
-    }
 
     const group1 = h("div",{className:"group-block"},mrConoHead,h("div",{className:"pair-grid"},colL,colR));
+    if(acomp){
+      group1.append(buildSectionCard(acomp.s,acomp.i,{wide:true,addonLabel:"Acompañante adicional"}));
+      used.add(acomp.i);
+    }
     if(mexican){
       group1.append(buildSectionCard(mexican.s,mexican.i,{spotlight:true}));
       used.add(mexican.i);
@@ -1601,7 +1612,7 @@ function pintar(){
     blocks.push(makeFlameDivider());
   }
 
-  // Página 2 exacta: Izquierda (Perros, Desgranados, Bowl) | Derecha (Salchipapas, Picadas)
+  // Bloque 2: Izquierda (Perros, Desgranados, Bowl) | Derecha (Salchipapas, Picadas)
   const perros = idx.find(x=>!used.has(x.i) && /perro/i.test(x.s.t));
   const desgran = idx.find(x=>!used.has(x.i) && /desgranad/i.test(x.s.t));
   const bowl = idx.find(x=>!used.has(x.i) && /\bbowl\b/i.test(x.s.t));
@@ -1618,11 +1629,11 @@ function pintar(){
     if(salchi){ p2R.append(buildSectionCard(salchi.s,salchi.i,{splat:"red"})); used.add(salchi.i); }
     if(picadas){ p2R.append(buildSectionCard(picadas.s,picadas.i,{splat:""})); used.add(picadas.i); }
 
-    const p2Head = h("div",{className:"group-header reveal"},
-      h("div",{className:"group-title-row"},splatIcon(),h("h2",{textContent:"Nuestro Menú"}),splatIcon("r"))
-    );
-    blocks.push(h("div",{className:"group-block"},p2Head,h("div",{className:"pair-grid"},p2L,p2R)));
+    blocks.push(h("div",{className:"group-block"},h("div",{className:"pair-grid"},p2L,p2R)));
   }
+
+  // Reservar Salsas para el final de toda la carta
+  if(salsas) used.add(salsas.i);
 
   // Secciones personalizadas que no estén en la estructura clásica
   const rest = idx.filter(x=>!used.has(x.i));
@@ -1630,6 +1641,12 @@ function pintar(){
     const grid = h("div",{className:"menu-grid"});
     rest.forEach(({s,i})=>grid.append(buildSectionCard(s,i)));
     blocks.push(grid);
+  }
+
+  // Salsas al final de la carta con su adicional ($4.000)
+  if(salsas){
+    blocks.push(makeFlameDivider());
+    blocks.push(buildSectionCard(salsas.s,salsas.i,{wide:true,addonLabel:"Salsa adicional"}));
   }
 
   $("menu").replaceChildren(...blocks);
