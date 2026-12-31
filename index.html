@@ -2,48 +2,1085 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carta | Mr Papas & Grill JD</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#212121">
+<meta name="description" content="Carta digital de Mr Papas & Grill JD. Conos, perros calientes, desgranados, bowls, salchipapas, picadas y más.">
+<meta property="og:title" content="Carta | Mr Papas & Grill JD">
+<meta property="og:description" content="Explora nuestra carta digital: conos, salsas, acompañantes, perros calientes, desgranados, bowls, salchipapas y picadas.">
+<meta property="og:image" content="https://mr-papas-grill-jd.github.io/logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="logo.png">
+<title>Carta | Mr Papas &amp; Grill JD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#212121;--texto:#ffffff;--acento:#e8b423;--boton:#9b0a1e}
+:root{
+  --fondo:#212121;
+  --texto:#ffffff;
+  --acento:#e8b423;
+  --boton:#9b0a1e;
+}
 *{box-sizing:border-box;margin:0}
-body{background:var(--fondo) center/cover fixed;color:var(--texto);font:400 15px/1.5 Poppins,system-ui,sans-serif}
-.w{max-width:960px;margin:auto;padding:24px 18px}
-header{text-align:center}
-header img{width:130px;border-radius:16px}
-h1{color:var(--acento);font-size:clamp(1.5rem,6vw,2.3rem);font-weight:800}
-nav{position:sticky;top:0;background:var(--fondo);display:flex;gap:8px;overflow-x:auto;padding:10px 18px;z-index:2}
-button,.b{font:500 .9rem Poppins,sans-serif;border:0;border-radius:99px;padding:8px 16px;background:var(--boton);color:#fff;cursor:pointer;white-space:nowrap}
-main{columns:2 340px;column-gap:40px}
-section{break-inside:avoid;margin-bottom:34px;scroll-margin-top:64px}
-h2{font-size:1.6rem;border-bottom:3px solid var(--acento);padding-bottom:4px}
-.nota{margin-top:6px;opacity:.85}
-.extra{display:inline-block;background:var(--boton);color:#fff;border-radius:99px;padding:3px 14px;margin-top:8px;font-weight:700}
-.i{display:flex;justify-content:space-between;gap:14px;margin-top:14px}
-.i b{font-weight:500;font-size:1.05rem}
-.i p{font-size:.85rem;opacity:.75}
-.i span{font-weight:700;color:var(--acento);white-space:nowrap}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.chips .i{margin-top:6px}
-footer{text-align:center;padding:20px}
-footer button{background:none;color:var(--texto);opacity:.5}
-dialog{width:min(640px,96vw);max-height:92vh;border:0;border-radius:16px;padding:18px;background:#fff;color:#222}
-dialog::backdrop{background:#000b}
-input,textarea{width:100%;font:inherit;padding:8px;border:1px solid #bbb;border-radius:8px;margin:3px 0}
-input[type=color]{width:60px;height:38px;padding:2px}
-details{border:1px solid #ddd;border-radius:10px;padding:8px;margin:8px 0}
-summary{font-weight:700;cursor:pointer}
-.plato{border-top:2px dashed #ddd;padding:8px 0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{
+  position:relative;
+  min-height:100vh;
+  background:var(--fondo);
+  color:var(--texto);
+  font:400 15px/1.5 Poppins,system-ui,-apple-system,sans-serif;
+  overflow-x:hidden;
+}
+
+/* ===== Fondo con imagen opcional (compatible con iOS Safari) ===== */
+.bg-img{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-position:center;
+  background-size:cover;
+  opacity:0;
+  transition:opacity .4s ease;
+}
+.bg-img.active{opacity:1}
+
+/* ===== Barra de progreso superior ===== */
+.scroll-bar{
+  position:fixed;
+  top:0;left:0;
+  height:3px;
+  width:0%;
+  background:linear-gradient(90deg,var(--boton),var(--acento),var(--boton));
+  z-index:50;
+  box-shadow:0 0 10px color-mix(in srgb,var(--acento) 55%,transparent);
+  transition:width .1s linear;
+}
+
+/* ===== Capa fija de marcas de agua y ambiente animado ===== */
+.bg-decor{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.bg-decor::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(650px 420px at 12% 10%,color-mix(in srgb,var(--boton) 16%,transparent),transparent 70%),
+    radial-gradient(600px 420px at 88% 20%,color-mix(in srgb,var(--acento) 10%,transparent),transparent 70%),
+    radial-gradient(700px 480px at 50% 92%,color-mix(in srgb,var(--boton) 14%,transparent),transparent 70%);
+}
+.wm{
+  position:absolute;
+  color:var(--texto);
+  opacity:.045;
+  will-change:transform;
+}
+.wm-hat{width:clamp(140px,22vw,260px);bottom:2%;left:-28px;transform:rotate(-10deg);animation:wmFloat 12s ease-in-out infinite}
+.wm-mustache{width:clamp(160px,24vw,290px);bottom:4%;right:-24px;transform:rotate(8deg);animation:wmFloat 14s ease-in-out infinite reverse}
+.wm-monocle{width:clamp(95px,15vw,165px);top:42%;right:2%;opacity:.04;animation:wmSway 11s ease-in-out infinite}
+.wm-hat-top{width:clamp(90px,13vw,150px);top:10%;left:2%;opacity:.035;transform:rotate(14deg);animation:wmSway 13s ease-in-out infinite reverse}
+
+.particle-layer{position:absolute;inset:0;overflow:hidden}
+.particle{
+  position:absolute;
+  bottom:-60px;
+  opacity:0;
+  animation:riseUp var(--dur,18s) linear var(--delay,0s) infinite;
+  will-change:transform,opacity;
+}
+.ember{
+  width:var(--sz,5px);
+  height:var(--sz,5px);
+  border-radius:50%;
+  background:var(--acento);
+  box-shadow:0 0 8px var(--acento),0 0 14px color-mix(in srgb,var(--boton) 65%,transparent);
+}
+.ember.red{background:var(--boton);box-shadow:0 0 10px var(--boton)}
+.fry-float{width:var(--sz,20px);height:auto;opacity:0}
+.star-float{width:var(--sz,14px);height:auto}
+
+/* ===== Contenedor principal ===== */
+.layer{position:relative;z-index:2}
+.w{max-width:1040px;margin:auto;padding:22px 18px}
+
+/* ===== Header / Hero ===== */
+header.hero{
+  text-align:center;
+  padding:28px 18px 20px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-stage{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  margin-bottom:8px;
+}
+.hero-glow{
+  position:absolute;
+  inset:-18px;
+  border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--acento) 26%,transparent) 0%,color-mix(in srgb,var(--boton) 20%,transparent) 42%,transparent 72%);
+  filter:blur(10px);
+  animation:glowPulse 4.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.hero-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:1.5px dashed color-mix(in srgb,var(--acento) 38%,transparent);
+  animation:spinSlow 28s linear infinite;
+  pointer-events:none;
+}
+.logo-wrap{
+  position:relative;
+  display:inline-block;
+  animation:logoFloat 4.8s ease-in-out infinite;
+}
+header img#logo{
+  display:block;
+  width:clamp(132px,26vw,176px);
+  height:auto;
+  border-radius:20px;
+  filter:drop-shadow(0 12px 26px rgba(0,0,0,.6));
+  transition:transform .3s ease;
+}
+.logo-wrap:hover img#logo{transform:scale(1.05) rotate(-2deg)}
+
+/* Vapor del grill subiendo sobre el logo */
+.steam-group{
+  position:absolute;
+  top:-28px;
+  left:50%;
+  transform:translateX(-50%);
+  width:150px;
+  height:48px;
+  pointer-events:none;
+}
+.steam-group svg{width:100%;height:100%;overflow:visible}
+.steam-path{
+  fill:none;
+  stroke:var(--texto);
+  stroke-width:2.5;
+  stroke-linecap:round;
+  opacity:0;
+  animation:steamCurl 3.4s ease-in-out infinite;
+}
+.steam-path.s2{animation-delay:.9s;stroke:var(--acento)}
+.steam-path.s3{animation-delay:1.8s}
+
+/* Estrellas destellando alrededor del logo */
+.spark{
+  position:absolute;
+  width:16px;height:16px;
+  pointer-events:none;
+  color:var(--acento);
+  animation:twinkle 2.8s ease-in-out infinite;
+}
+.spark.sp1{top:10px;left:-14px;animation-delay:0s}
+.spark.sp2{top:26px;right:-16px;width:13px;height:13px;color:var(--texto);animation-delay:.9s}
+.spark.sp3{bottom:20px;left:-18px;width:12px;height:12px;color:var(--boton);animation-delay:1.5s}
+.spark.sp4{bottom:8px;right:-10px;width:17px;height:17px;animation-delay:2.1s}
+
+/* Papas laterales decorativas en el hero */
+.hero-side{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  opacity:.75;
+  pointer-events:none;
+  display:none;
+}
+@media(min-width:640px){
+  .hero-side{display:block}
+  .hero-side.left{left:max(12px,6vw);animation:sideBobL 4.4s ease-in-out infinite}
+  .hero-side.right{right:max(12px,6vw);animation:sideBobR 4.4s ease-in-out infinite}
+}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:4px auto 10px;
+  padding:4px 14px;
+  border-radius:99px;
+  background:color-mix(in srgb,var(--boton) 85%,transparent);
+  border:1px solid color-mix(in srgb,var(--acento) 45%,transparent);
+  color:var(--texto);
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.hero-badge .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--acento);
+  animation:dotPulse 1.6s ease-in-out infinite;
+}
+
+h1#nombre{
+  font-size:clamp(1.7rem,6.5vw,2.75rem);
+  font-weight:900;
+  letter-spacing:.03em;
+  line-height:1.12;
+  color:var(--acento);
+  background:linear-gradient(110deg,var(--acento) 0%,var(--acento) 38%,var(--texto) 50%,var(--acento) 62%,var(--acento) 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:titleShine 5.5s ease-in-out infinite;
+  text-shadow:none;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));
+}
+.hero-sub{
+  margin-top:8px;
+  font-size:.88rem;
+  opacity:.82;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.hero-sub::before,.hero-sub::after{
+  content:"";
+  width:28px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--acento));
+  border-radius:2px;
+}
+.hero-sub::after{background:linear-gradient(90deg,var(--acento),transparent)}
+
+/* ===== Cinta animada (Marquee) ===== */
+.ticker{
+  position:relative;
+  overflow:hidden;
+  background:var(--boton);
+  border-top:1px solid color-mix(in srgb,var(--acento) 40%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--acento) 40%,transparent);
+  padding:8px 0;
+  user-select:none;
+}
+.ticker-track{
+  display:flex;
+  width:max-content;
+  animation:tickerScroll 28s linear infinite;
+}
+.ticker:hover .ticker-track,.ticker:active .ticker-track{animation-play-state:paused}
+.ticker-item{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:0 14px;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--texto);
+  white-space:nowrap;
+}
+.ticker-sep{
+  width:10px;height:10px;
+  color:var(--acento);
+  display:inline-flex;
+  animation:spinSlow 7s linear infinite;
+}
+
+/* ===== Navegación fija ===== */
+nav#nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px 16px;
+  background:color-mix(in srgb,var(--fondo) 88%,transparent);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid color-mix(in srgb,var(--acento) 22%,transparent);
+  scrollbar-width:none;
+}
+nav#nav::-webkit-scrollbar{display:none}
+.nav-inner{
+  display:flex;
+  gap:8px;
+  margin:0 auto;
+  width:max-content;
+}
+button,.b{
+  font:600 .84rem Poppins,sans-serif;
+  border:0;
+  border-radius:99px;
+  padding:8px 16px;
+  background:var(--boton);
+  color:var(--texto);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .18s ease,background-color .22s ease,color .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+button:active{transform:scale(.95)}
+nav#nav button{
+  background:color-mix(in srgb,var(--texto) 7%,var(--fondo));
+  border:1px solid color-mix(in srgb,var(--texto) 14%,transparent);
+  color:var(--texto);
+  padding:7px 14px;
+  font-size:.81rem;
+  font-weight:500;
+}
+nav#nav button:hover{
+  border-color:color-mix(in srgb,var(--acento) 65%,transparent);
+  color:var(--acento);
+}
+nav#nav button.active{
+  background:var(--boton);
+  border-color:var(--acento);
+  color:var(--texto);
+  font-weight:700;
+  box-shadow:0 4px 14px color-mix(in srgb,var(--boton) 55%,transparent);
+}
+
+/* ===== Layout organizado del menú ===== */
+main#menu{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+  padding-top:26px;
+  padding-bottom:34px;
+}
+
+/* Bloque superior en pareja (fiel a la carta física) */
+.pair-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:26px;
+  position:relative;
+}
+@media(min-width:820px){
+  .pair-grid{
+    grid-template-columns:1fr 1fr;
+    gap:42px;
+    align-items:start;
+  }
+  .pair-grid::after{
+    content:"";
+    position:absolute;
+    top:12px;
+    bottom:12px;
+    left:50%;
+    width:1.5px;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--texto) 48%,transparent) 12%,color-mix(in srgb,var(--texto) 48%,transparent) 88%,transparent);
+    pointer-events:none;
+  }
+}
+.pair-col{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* Grid de secciones normales */
+.menu-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:22px;
+}
+@media(min-width:780px){
+  .menu-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+  }
+}
+
+/* ===== Tarjetas de sección ===== */
+section.card{
+  position:relative;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--texto) 5%,var(--fondo)),color-mix(in srgb,var(--texto) 2%,var(--fondo)));
+  border:1px solid color-mix(in srgb,var(--texto) 10%,transparent);
+  border-radius:22px;
+  padding:22px 20px 20px;
+  scroll-margin-top:72px;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);
+  transition:border-color .28s ease,transform .28s ease,box-shadow .28s ease;
+  overflow:hidden;
+}
+section.card::before{
+  content:"";
+  position:absolute;
+  top:0;left:22px;right:22px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acento) 55%,transparent),transparent);
+  opacity:.6;
+}
+section.card:hover{
+  border-color:color-mix(in srgb,var(--acento) 42%,transparent);
+  box-shadow:0 14px 34px rgba(0,0,0,.38);
+}
+
+/* Animación de entrada al hacer scroll */
+.reveal{
+  opacity:0;
+  transform:translateY(22px) scale(.985);
+  transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+/* Encabezado de tarjeta con ícono animado */
+.sec-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-bottom:10px;
+  border-bottom:2.5px solid var(--acento);
+}
+.sec-head.centered{
+  justify-content:center;
+  border-bottom:0;
+  padding-bottom:4px;
+  gap:10px;
+  text-align:center;
+}
+.sec-head h2{
+  font-size:clamp(1.22rem,4vw,1.5rem);
+  font-weight:800;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  line-height:1.18;
+  color:var(--texto);
+}
+.sec-icon{
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  background:color-mix(in srgb,var(--acento) 12%,var(--fondo));
+  border:1px solid color-mix(in srgb,var(--acento) 32%,transparent);
+  padding:5px;
+}
+.sec-icon svg{width:100%;height:100%;overflow:visible}
+
+/* Destellos laterales estilo carta física (SALSAS, ACOMPAÑANTES, CONO MEXICANO) */
+.splat{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+  color:var(--acento);
+  display:inline-flex;
+  animation:splatPulse 3s ease-in-out infinite;
+}
+.splat.r{animation-delay:1.5s}
+.splat.red{color:var(--boton);width:22px;height:22px}
+
+.nota{
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:12px;
+  background:color-mix(in srgb,var(--fondo) 65%,rgba(0,0,0,.35));
+  border-left:3px solid var(--acento);
+  font-size:.86rem;
+  color:color-mix(in srgb,var(--texto) 86%,transparent);
+  line-height:1.45;
+}
+
+/* ===== Ítems de menú ===== */
+.items-list{margin-top:8px}
+.i{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  padding:11px 8px;
+  margin:2px -8px 0;
+  border-radius:12px;
+  border-bottom:1px solid color-mix(in srgb,var(--texto) 6%,transparent);
+  transition:background-color .2s ease,transform .18s ease;
+  cursor:pointer;
+}
+.i:last-child{border-bottom:0}
+.i:hover{background:color-mix(in srgb,var(--acento) 8%,transparent);transform:translateX(3px)}
+.i.pop{animation:itemPop .48s ease}
+.i-main{flex:1;min-width:0}
+.i-line{display:flex;align-items:baseline;gap:8px}
+.i b{font-weight:600;font-size:1rem;color:var(--texto)}
+.i-dots{
+  flex:1;
+  min-width:16px;
+  border-bottom:1.5px dotted color-mix(in srgb,var(--acento) 35%,transparent);
+  transform:translateY(-3px);
+}
+.i p{
+  font-size:.82rem;
+  opacity:.74;
+  margin-top:3px;
+  line-height:1.4;
+}
+.i-price{
+  font-weight:800;
+  font-size:1rem;
+  color:var(--acento);
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+.wknd-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin-top:4px;
+  padding:2px 9px;
+  border-radius:99px;
+  font-size:.7rem;
+  font-weight:600;
+  color:var(--acento);
+  background:color-mix(in srgb,var(--acento) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--acento) 38%,transparent);
+}
+
+/* ===== Pastilla roja ADICIONAL (fiel a la carta física, centrada y llamativa) ===== */
+.extra-wrap{
+  display:flex;
+  justify-content:center;
+  margin-top:16px;
+}
+.extra{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--boton);
+  color:var(--texto);
+  border-radius:99px;
+  padding:8px 26px;
+  font-size:.96rem;
+  font-weight:800;
+  letter-spacing:.02em;
+  border:1px solid color-mix(in srgb,var(--acento) 32%,transparent);
+  box-shadow:0 6px 18px color-mix(in srgb,var(--boton) 55%,transparent);
+  transition:transform .2s ease;
+}
+.extra:hover{transform:scale(1.05)}
+.extra::after,.spot-price::after{
+  content:"";
+  position:absolute;
+  top:0;left:-120%;
+  width:70%;height:100%;
+  background:linear-gradient(105deg,transparent,color-mix(in srgb,var(--texto) 32%,transparent),transparent);
+  transform:skewX(-18deg);
+  animation:pillShimmer 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.extra::before{
+  content:"+";
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;height:20px;
+  border-radius:50%;
+  background:color-mix(in srgb,var(--acento) 22%,transparent);
+  color:var(--acento);
+  font-weight:900;
+  font-size:.95rem;
+  line-height:1;
+}
+
+/* ===== Listas de SALSAS y ACOMPAÑANTES (2 columnas verticales como la carta física) ===== */
+section.card.list-card{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acento) 5%,var(--fondo)),color-mix(in srgb,var(--texto) 2%,var(--fondo)));
+  border-color:color-mix(in srgb,var(--acento) 22%,transparent);
+}
+section.card.list-card::before{
+  background:linear-gradient(90deg,transparent,var(--acento),transparent);
+}
+.list-icon-top{
+  display:flex;
+  justify-content:center;
+  margin-bottom:4px;
+}
+.chips{
+  margin-top:14px;
+  columns:2;
+  column-gap:22px;
+  padding:4px 8px 2px;
+}
+.chip-item{
+  break-inside:avoid;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 6px;
+  margin-bottom:3px;
+  border-radius:8px;
+  font-size:.94rem;
+  font-weight:500;
+  transition:background-color .2s ease,transform .18s ease,color .2s ease;
+  cursor:pointer;
+}
+.chip-item::before{
+  content:"";
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--acento);
+  flex-shrink:0;
+  transition:transform .2s ease,background-color .2s ease;
+}
+.chip-item:hover{
+  background:color-mix(in srgb,var(--acento) 12%,transparent);
+  color:var(--acento);
+  transform:translateX(3px);
+}
+.chip-item:hover::before{transform:scale(1.4);background:var(--boton)}
+
+/* ===== Bloque destacado: CONO MEXICANO ¡QUE CHILLE! ===== */
+section.card.spotlight{
+  max-width:780px;
+  width:100%;
+  margin:6px auto;
+  text-align:center;
+  padding:28px 24px 26px;
+  background:
+    radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--boton) 28%,transparent),transparent 70%),
+    linear-gradient(180deg,color-mix(in srgb,var(--boton) 12%,var(--fondo)),color-mix(in srgb,var(--texto) 3%,var(--fondo)));
+  border:2px solid color-mix(in srgb,var(--boton) 78%,transparent);
+  box-shadow:0 12px 38px color-mix(in srgb,var(--boton) 28%,transparent),0 0 0 1px color-mix(in srgb,var(--acento) 18%,transparent) inset;
+  animation:spotBorderGlow 3.6s ease-in-out infinite;
+}
+section.card.spotlight::before{
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--boton),var(--acento),var(--boton),transparent);
+  opacity:1;
+}
+.spot-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:10px;
+  padding:4px 14px;
+  border-radius:99px;
+  background:color-mix(in srgb,var(--acento) 14%,var(--fondo));
+  border:1px solid color-mix(in srgb,var(--acento) 55%,transparent);
+  color:var(--acento);
+  font-size:.73rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.spot-hero-icon{
+  width:64px;
+  height:64px;
+  margin:0 auto 6px;
+}
+.spot-hero-icon svg{width:100%;height:100%;overflow:visible}
+section.card.spotlight .sec-head h2{
+  font-size:clamp(1.38rem,5vw,1.95rem);
+  font-weight:900;
+}
+.spot-desc{
+  max-width:560px;
+  margin:12px auto 0;
+  font-size:.98rem;
+  line-height:1.6;
+  color:color-mix(in srgb,var(--texto) 90%,transparent);
+}
+.spot-price-wrap{
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+}
+.spot-price{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:11px 38px;
+  border-radius:99px;
+  background:var(--boton);
+  color:var(--texto);
+  font-size:clamp(1.35rem,5vw,1.65rem);
+  font-weight:900;
+  letter-spacing:.03em;
+  border:2px solid color-mix(in srgb,var(--acento) 45%,transparent);
+  box-shadow:0 8px 26px color-mix(in srgb,var(--boton) 65%,transparent);
+  animation:priceBeat 2.6s ease-in-out infinite;
+}
+
+/* ===== Divisor animado entre bloques ===== */
+.flame-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:2px auto;
+  width:100%;
+  max-width:520px;
+  opacity:.9;
+}
+.flame-divider .line{
+  flex:1;
+  height:1.5px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acento) 65%,transparent));
+}
+.flame-divider .line.r{background:linear-gradient(90deg,color-mix(in srgb,var(--acento) 65%,transparent),transparent)}
+.flame-divider svg{width:30px;height:30px;overflow:visible}
+
+/* ===== Tarjeta ancha con tamaños en mosaico (Picadas) ===== */
+@media(min-width:780px){
+  section.card.span-wide{grid-column:1 / -1}
+}
+.tier-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:16px;
+}
+@media(min-width:680px){
+  .tier-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.tier-box{
+  position:relative;
+  background:color-mix(in srgb,var(--fondo) 60%,rgba(0,0,0,.3));
+  border:1px solid color-mix(in srgb,var(--acento) 26%,transparent);
+  border-radius:16px;
+  padding:14px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.tier-box:hover{
+  transform:translateY(-4px);
+  border-color:var(--acento);
+  box-shadow:0 8px 20px color-mix(in srgb,var(--acento) 18%,transparent);
+}
+.tier-box .tier-name{
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--texto);
+}
+.tier-box .tier-desc{
+  font-size:.76rem;
+  opacity:.72;
+  margin-top:3px;
+}
+.tier-box .tier-price{
+  margin-top:6px;
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:99px;
+  background:var(--boton);
+  color:var(--texto);
+  font-size:.95rem;
+  font-weight:800;
+}
+
+/* ===== Botón volver arriba ===== */
+.to-top{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:25;
+  width:42px;height:42px;
+  padding:0;
+  border-radius:50%;
+  background:var(--boton);
+  border:1.5px solid color-mix(in srgb,var(--acento) 55%,transparent);
+  color:var(--texto);
+  font-size:1.15rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.5);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(12px);
+  transition:opacity .25s ease,transform .25s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+
+/* ===== Footer ===== */
+footer{
+  text-align:center;
+  padding:22px 18px 34px;
+  border-top:1px solid color-mix(in srgb,var(--texto) 8%,transparent);
+}
+.foot-brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+.foot-logo{
+  width:64px;
+  height:auto;
+  border-radius:12px;
+  opacity:.92;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));
+  animation:logoFloat 6s ease-in-out infinite;
+}
+.foot-name{
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:var(--acento);
+}
+footer button#admin{
+  background:color-mix(in srgb,var(--texto) 6%,transparent);
+  border:1px solid color-mix(in srgb,var(--texto) 14%,transparent);
+  color:var(--texto);
+  opacity:.58;
+  font-size:.78rem;
+  padding:6px 16px;
+}
+footer button#admin:hover{opacity:1;border-color:var(--acento);color:var(--acento)}
+
+/* ===== Editor / Dialog (Supabase) ===== */
+dialog{
+  width:min(660px,96vw);
+  max-height:92vh;
+  border:0;
+  border-radius:18px;
+  padding:20px;
+  background:#fff;
+  color:#222;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+dialog::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog h3{margin-bottom:10px;font-size:1.25rem}
+dialog label{display:block;font-size:.85rem;font-weight:600;margin-top:8px}
+input,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid #bbb;border-radius:8px;margin:3px 0}
+input[type=color]{width:56px;height:36px;padding:2px;cursor:pointer}
+details{border:1px solid #ddd;border-radius:12px;padding:10px;margin:10px 0;background:#fafafa}
+summary{font-weight:700;cursor:pointer;padding:2px 0}
+.plato{border-top:2px dashed #ddd;padding:10px 0;margin-top:6px}
 .fila{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
-.barra{position:sticky;bottom:-18px;background:#fff;padding:10px 0}
+.barra{position:sticky;bottom:-20px;background:#fff;padding:12px 0 6px;border-top:1px solid #eee;margin-top:12px}
+
+/* ===== Animaciones de comida (SVG keyframes) ===== */
+.anim-fry-1{animation:fryHop 2.4s ease-in-out infinite}
+.anim-fry-2{animation:fryHop 2.4s ease-in-out .35s infinite}
+.anim-fry-3{animation:fryHop 2.4s ease-in-out .7s infinite}
+.anim-fry-4{animation:fryHop 2.4s ease-in-out 1.05s infinite}
+.anim-flame{transform-origin:50% 90%;animation:flameFlicker 1.2s ease-in-out infinite alternate}
+.anim-flame-2{transform-origin:50% 90%;animation:flameFlicker .95s ease-in-out .25s infinite alternate}
+.anim-steam-1{animation:miniSteam 2.5s ease-in-out infinite}
+.anim-steam-2{animation:miniSteam 2.5s ease-in-out .8s infinite}
+.anim-steam-3{animation:miniSteam 2.5s ease-in-out 1.4s infinite}
+.anim-bottle{transform-origin:50% 30%;animation:bottleSqueeze 2.8s ease-in-out infinite}
+.anim-drop{animation:dropFall 2.8s ease-in infinite}
+.anim-pop-1{animation:cornPop 2s ease-in-out infinite}
+.anim-pop-2{animation:cornPop 2s ease-in-out .5s infinite}
+.anim-pop-3{animation:cornPop 2s ease-in-out 1s infinite}
+.anim-dog{transform-origin:50% 50%;animation:dogWiggle 3s ease-in-out infinite}
+.anim-mustard{stroke-dasharray:46;animation:mustardFlow 2.6s linear infinite}
+.anim-skewer{transform-origin:50% 50%;animation:skewerTilt 3.2s ease-in-out infinite}
+.anim-chili{transform-origin:50% 80%;animation:chiliBounce 1.8s ease-in-out infinite}
+.anim-cheese{transform-origin:50% 0%;animation:cheeseDrip 2.6s ease-in-out infinite}
+.anim-spark{animation:twinkle 1.9s ease-in-out infinite}
+.anim-spark-2{animation:twinkle 1.9s ease-in-out .7s infinite}
+
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes glowPulse{
+  0%,100%{transform:scale(.95);opacity:.72}
+  50%{transform:scale(1.08);opacity:1}
+}
+@keyframes spinSlow{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes steamCurl{
+  0%{opacity:0;transform:translateY(14px) scaleX(.9)}
+  30%{opacity:.55}
+  70%{opacity:.3}
+  100%{opacity:0;transform:translateY(-22px) scaleX(1.18)}
+}
+@keyframes twinkle{
+  0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}
+  50%{opacity:1;transform:scale(1.22) rotate(18deg)}
+}
+@keyframes sideBobL{
+  0%,100%{transform:translateY(-50%) rotate(-10deg)}
+  50%{transform:translateY(calc(-50% - 10px)) rotate(-4deg)}
+}
+@keyframes sideBobR{
+  0%,100%{transform:translateY(-50%) rotate(10deg)}
+  50%{transform:translateY(calc(-50% - 10px)) rotate(4deg)}
+}
+@keyframes dotPulse{
+  0%,100%{transform:scale(.85);opacity:.7}
+  50%{transform:scale(1.25);opacity:1}
+}
+@keyframes titleShine{
+  0%,15%{background-position:200% 0}
+  60%,100%{background-position:-60% 0}
+}
+@keyframes tickerScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@keyframes wmFloat{
+  0%,100%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-16px) rotate(-3deg)}
+}
+@keyframes wmSway{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  50%{transform:translate(10px,-12px) rotate(6deg)}
+}
+@keyframes riseUp{
+  0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0}
+  12%{opacity:var(--op,.55)}
+  50%{transform:translateY(-52vh) translateX(var(--sway,18px)) rotate(140deg);opacity:var(--op,.55)}
+  90%{opacity:var(--op,.45)}
+  100%{transform:translateY(-112vh) translateX(calc(var(--sway,18px) * -1)) rotate(300deg);opacity:0}
+}
+@keyframes pillShimmer{
+  0%,62%{left:-120%}
+  100%{left:150%}
+}
+@keyframes splatPulse{
+  0%,100%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(1.18) rotate(22deg)}
+}
+@keyframes spotBorderGlow{
+  0%,100%{box-shadow:0 12px 34px color-mix(in srgb,var(--boton) 26%,transparent),0 0 0 1px color-mix(in srgb,var(--acento) 18%,transparent) inset}
+  50%{box-shadow:0 14px 44px color-mix(in srgb,var(--boton) 48%,transparent),0 0 0 1px color-mix(in srgb,var(--acento) 45%,transparent) inset}
+}
+@keyframes priceBeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.045)}
+}
+@keyframes itemPop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.025);background:color-mix(in srgb,var(--acento) 18%,transparent)}
+  100%{transform:scale(1)}
+}
+@keyframes fryHop{
+  0%,100%{transform:translateY(0)}
+  45%{transform:translateY(-3.5px)}
+}
+@keyframes flameFlicker{
+  0%{transform:scaleY(.88) skewX(-3deg)}
+  100%{transform:scaleY(1.14) skewX(3deg)}
+}
+@keyframes miniSteam{
+  0%{opacity:0;transform:translateY(4px)}
+  40%{opacity:.85}
+  100%{opacity:0;transform:translateY(-7px)}
+}
+@keyframes bottleSqueeze{
+  0%,100%{transform:rotate(-8deg) scale(1)}
+  40%{transform:rotate(12deg) scale(.94,1.06)}
+  60%{transform:rotate(10deg) scale(1.04,.96)}
+}
+@keyframes dropFall{
+  0%,35%{opacity:0;transform:translateY(0) scale(.6)}
+  45%{opacity:1;transform:translateY(2px) scale(1)}
+  85%{opacity:1;transform:translateY(11px) scale(.85)}
+  100%{opacity:0;transform:translateY(14px) scale(.4)}
+}
+@keyframes cornPop{
+  0%,100%{transform:translateY(0) scale(1)}
+  35%{transform:translateY(-6px) scale(1.18)}
+  65%{transform:translateY(-1px) scale(.95)}
+}
+@keyframes dogWiggle{
+  0%,100%{transform:rotate(-4deg)}
+  50%{transform:rotate(4deg)}
+}
+@keyframes mustardFlow{
+  from{stroke-dashoffset:46}
+  to{stroke-dashoffset:0}
+}
+@keyframes skewerTilt{
+  0%,100%{transform:rotate(-6deg) translateY(0)}
+  50%{transform:rotate(5deg) translateY(-2px)}
+}
+@keyframes chiliBounce{
+  0%,100%{transform:rotate(-5deg) scale(1)}
+  50%{transform:rotate(6deg) scale(1.09)}
+}
+@keyframes cheeseDrip{
+  0%,100%{transform:scaleY(.92)}
+  50%{transform:scaleY(1.22)}
+}
+
+@media(max-width:440px){
+  section.card{padding:18px 14px 16px;border-radius:18px}
+  .chips{column-gap:14px;padding:4px 2px}
+  .chip-item{font-size:.87rem}
+  .extra{padding:8px 20px;font-size:.9rem}
+  .i b{font-size:.94rem}
+  .i-price{font-size:.94rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header class="w"><img id="logo" alt="Logo"><h1 id="nombre"></h1></header>
-<nav id="nav" aria-label="Secciones"></nav>
-<main class="w" id="menu"></main>
-<footer><button id="admin">Administrar</button></footer>
+<div class="bg-img" id="bgImg" aria-hidden="true"></div>
+<div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+<div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
+
+<div class="layer">
+  <header class="hero" id="inicio">
+    <div class="hero-side left" id="heroSideL" aria-hidden="true"></div>
+    <div class="hero-side right" id="heroSideR" aria-hidden="true"></div>
+    <div class="hero-stage">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-ring" aria-hidden="true"></div>
+      <div class="steam-group" id="heroSteam" aria-hidden="true"></div>
+      <span class="spark sp1" id="sp1" aria-hidden="true"></span>
+      <span class="spark sp2" id="sp2" aria-hidden="true"></span>
+      <span class="spark sp3" id="sp3" aria-hidden="true"></span>
+      <span class="spark sp4" id="sp4" aria-hidden="true"></span>
+      <div class="logo-wrap">
+        <img id="logo" src="logo.png" alt="Logo Mr Papas & Grill JD" width="176" height="234">
+      </div>
+    </div>
+    <div><span class="hero-badge"><span class="dot"></span>Carta Digital</span></div>
+    <h1 id="nombre"></h1>
+    <p class="hero-sub">Caliente, crocante y al grill</p>
+  </header>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <nav id="nav" aria-label="Secciones de la carta"></nav>
+
+  <main class="w" id="menu"></main>
+
+  <footer>
+    <div class="foot-brand">
+      <img class="foot-logo" id="footLogo" src="logo.png" alt="Mr Papas & Grill JD" width="64" height="85">
+      <div class="foot-name" id="footName"></div>
+    </div>
+    <button id="admin" type="button">Administrar</button>
+  </footer>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="Volver arriba">↑</button>
 <dialog id="dlg"></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -56,7 +1093,7 @@ const CLAVE_PUBLICA = ""; // clave "anon" o "publishable". NUNCA la "service_rol
 const P = (n,p,d="") => ({n,p,d});
 const S = (t,items,nota="",extra="") => ({t,items,nota,extra});
 const L = s => s.split(",").map(n => P(n.trim(),""));
-const salsas = "Papas, salchicha, queso costeño, salsas, maicito";
+const baseSalchipapa = "Papas, salchicha, queso costeño, salsas, maicito";
 
 let carta = {
  nombre:"MR PAPAS & GRILL JD", logo:"logo.png", fondoImg:"",
@@ -70,7 +1107,7 @@ let carta = {
   S("Perros calientes",[P("Perro sencillo",6000,"Salchicha, queso, ripio, salsas, verdura."),P("Perro suizo",16000,"Salchicha suiza, queso, ripio, salsas, mozarella"),P("Perro hawaiano",15000,"Salchicha, queso mozarella, tocineta, piña en cubos, ripio, salsas"),P("Perro mexicano",19000,"Salchicha suiza, nachos, guacamole, pico e gallo, salsas, queso")]),
   S("Desgranados",[P("Pollo",23000,"Papas, pechuga, ripio, salsas, queso, maicito, tocineta"),P("Lomo de cerdo",23000,"Papas, lomo, ripio, salsas, queso, maicito, tocineta"),P("4 carnes",26000,"Papas, lomo, pollo, chorizo, butifarra, ripio, salsas, queso, maicito, tocineta")]),
   S("Bowl",[P("Pollo",19000,"Papas, pechuga, ripio, salsas, queso, topping"),P("Lomo de cerdo",20000,"Papas, lomo de cerdo, ripio, salsas, queso, topping"),P("Lomo ahumado",21000,"Papas, lomo ahumado, ripio, salsas, queso, topping")]),
-  S("Salchipapas",[P("Salchipapa sencilla",13000,"Papas, salchicha, queso costeño, salsas, lechuga"),P("Salchipapa especial",18000,salsas+", pico e gallo, tocineta"),P("Salchiranchera",20000,"Papas, salchicha, ranchera, queso costeño, salsas, maicito, verdura"),P("Salchipollo",20000,"Papas, salchicha, pechuga, queso costeño, salsas, maicito, verdura"),P("Salchisuiza",22000,"Papas, salchicha, suiza, queso costeño, salsas, maicito, verdura")]),
+  S("Salchipapas",[P("Salchipapa sencilla",13000,"Papas, salchicha, queso costeño, salsas, lechuga"),P("Salchipapa especial",18000,baseSalchipapa+", pico e gallo, tocineta"),P("Salchiranchera",20000,"Papas, salchicha, ranchera, queso costeño, salsas, maicito, verdura"),P("Salchipollo",20000,"Papas, salchicha, pechuga, queso costeño, salsas, maicito, verdura"),P("Salchisuiza",22000,"Papas, salchicha, suiza, queso costeño, salsas, maicito, verdura")]),
   S("Picadas",[P("Personal",22000),P("2 personas",35000),P("3 personas",45000),P("4 personas",55000)],"Papas, pollo, lomo de cerdo, butifarra, chorizo, queso costeño, salsas, maicito, pico e gallo")
  ]
 };
@@ -78,45 +1115,520 @@ let carta = {
 const $ = id => document.getElementById(id);
 // Crea elementos sin innerHTML: el texto nunca se ejecuta como código
 const h = (tag,props={},...hijos) => { const e=Object.assign(document.createElement(tag),props); e.append(...hijos.filter(Boolean)); return e; };
+const SVG_NS = "http://www.w3.org/2000/svg";
+const sv = (tag,attrs={},...hijos) => {
+  const e = document.createElementNS(SVG_NS,tag);
+  for(const [k,v] of Object.entries(attrs)) e.setAttribute(k,String(v));
+  e.append(...hijos.filter(Boolean));
+  return e;
+};
 const btn = (t,f) => h("button",{type:"button",textContent:t,onclick:f});
 const precio = p => p!=="" && !isNaN(p) ? "$"+Number(p).toLocaleString("es-CO") : p;
-const db = URL_SB && CLAVE_PUBLICA ? supabase.createClient(URL_SB,CLAVE_PUBLICA,{auth:{storage:sessionStorage}}) : null;
+const db = URL_SB && CLAVE_PUBLICA && window.supabase?.createClient
+  ? window.supabase.createClient(URL_SB,CLAVE_PUBLICA,{auth:{storage:sessionStorage}})
+  : null;
 const dlg = $("dlg");
 
-function pintar(){
-  for(const k in carta.colores) document.documentElement.style.setProperty("--"+k,carta.colores[k]);
-  document.body.style.backgroundImage = carta.fondoImg ? `linear-gradient(#000a,#000a),url("${encodeURI(decodeURI(carta.fondoImg))}")` : "";
-  $("logo").src=carta.logo; $("nombre").textContent=carta.nombre;
-  $("nav").replaceChildren(...carta.secciones.map((s,i)=>btn(s.t,()=>$("s"+i).scrollIntoView({behavior:"smooth"}))));
-  $("menu").replaceChildren(...carta.secciones.map((s,i)=>{
-    const lista = s.items.every(x=>x.p===""&&!x.d);
-    return h("section",{id:"s"+i},h("h2",{textContent:s.t}),
-      s.nota&&h("p",{className:"nota",textContent:s.nota}),
-      h("div",{className:lista?"chips":""},...s.items.map(x=>h("div",{className:"i"},
-        h("div",{},h("b",{textContent:x.n}),x.d&&h("p",{textContent:x.d})),
-        h("span",{textContent:precio(x.p)})))),
-      s.extra&&h("div",{className:"extra",textContent:s.extra}));
-  }));
+/* ===== Iconos SVG animados de comida (100% con los colores del restaurante) ===== */
+const splatIcon = (extraClass="") => {
+  const wrap = h("span",{className:"splat "+extraClass});
+  wrap.setAttribute("aria-hidden","true");
+  wrap.append(sv("svg",{viewBox:"0 0 24 24"},
+    sv("path",{fill:"currentColor",d:"M12 1l2.4 5.1 5.4-1.6-2 5.3 5 2.2-5 2.2 2 5.3-5.4-1.6L12 23l-2.4-5.1-5.4 1.6 2-5.3L1.2 12l5-2.2-2-5.3 5.4 1.6z"})
+  ));
+  return wrap;
+};
+
+const starIcon = (cls="") => sv("svg",{viewBox:"0 0 24 24",class:cls},
+  sv("path",{fill:"currentColor",d:"M12 2l2.1 7.2L21 12l-6.9 2.8L12 22l-2.1-7.2L3 12l6.9-2.8z"})
+);
+
+const hatSvg = () => sv("svg",{viewBox:"0 0 120 110"},
+  sv("path",{fill:"currentColor",d:"M30 22l54-12 10 56-56 12z"}),
+  sv("path",{fill:"var(--fondo)",opacity:"0.6",d:"M37 56l52-11 2 10-52 11z"}),
+  sv("ellipse",{cx:"64",cy:"78",rx:"52",ry:"13",transform:"rotate(-12 64 78)",fill:"currentColor"})
+);
+
+const mustacheSvg = () => sv("svg",{viewBox:"0 0 180 68"},
+  sv("path",{fill:"currentColor",d:"M90 36C78 12 46 8 30 22c-10 9-10 22-24 20 8 18 36 22 54 10 12-8 22-8 30-16 8 8 18 8 30 16 18 12 46 8 54-10-14 2-14-11-24-20-16-14-48-10-60 14z"})
+);
+
+const monocleSvg = () => sv("svg",{viewBox:"0 0 100 130"},
+  sv("circle",{cx:"48",cy:"46",r:"32",fill:"none",stroke:"currentColor","stroke-width":"6"}),
+  sv("circle",{cx:"48",cy:"46",r:"20",fill:"none",stroke:"currentColor","stroke-width":"3",opacity:"0.7"}),
+  sv("path",{fill:"none",stroke:"currentColor","stroke-width":"4","stroke-dasharray":"5 5",d:"M79 52c8 24 4 46 0 70"})
+);
+
+function buildHeroDecor(){
+  $("heroSteam").replaceChildren(sv("svg",{viewBox:"0 0 150 48"},
+    sv("path",{class:"steam-path s1",d:"M44 42c-8-10 8-18 0-30"}),
+    sv("path",{class:"steam-path s2",d:"M75 44c8-12-8-20 0-36"}),
+    sv("path",{class:"steam-path s3",d:"M106 42c-8-10 8-18 0-30"})
+  ));
+  ["sp1","sp2","sp3","sp4"].forEach(id => $(id).replaceChildren(starIcon()));
+
+  // Conos de papas animados a los costados del logo (en pantallas >= 640px)
+  const makeSideCone = () => sv("svg",{viewBox:"0 0 72 84",width:"68",height:"80"},
+    sv("g",{class:"anim-fry-1"},sv("rect",{x:"18",y:"10",width:"7",height:"32",rx:"2.5",fill:"var(--acento)",transform:"rotate(-14 21 26)"})),
+    sv("g",{class:"anim-fry-2"},sv("rect",{x:"29",y:"4",width:"7",height:"34",rx:"2.5",fill:"var(--acento)",transform:"rotate(-4 32 21)"})),
+    sv("g",{class:"anim-fry-3"},sv("rect",{x:"40",y:"8",width:"7",height:"33",rx:"2.5",fill:"var(--acento)",transform:"rotate(7 43 24)"})),
+    sv("g",{class:"anim-fry-4"},sv("rect",{x:"49",y:"15",width:"7",height:"28",rx:"2.5",fill:"var(--acento)",transform:"rotate(16 52 29)"})),
+    sv("path",{d:"M14 34h44L38 79a3 3 0 01-4 0z",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"2.2"}),
+    sv("path",{d:"M24 46h24",stroke:"var(--acento)","stroke-width":"2.5","stroke-linecap":"round",opacity:".85"})
+  );
+  $("heroSideL").replaceChildren(makeSideCone());
+  $("heroSideR").replaceChildren(makeSideCone());
+
+  // Marcas de agua y partículas flotantes en el fondo
+  const decor = $("bgDecor");
+  const wm1 = h("div",{className:"wm wm-hat"},hatSvg());
+  const wm2 = h("div",{className:"wm wm-mustache"},mustacheSvg());
+  const wm3 = h("div",{className:"wm wm-monocle"},monocleSvg());
+  const wm4 = h("div",{className:"wm wm-hat-top"},hatSvg());
+  const pl = h("div",{className:"particle-layer"});
+
+  // Brasas doradas y rojas subiendo desde abajo
+  for(let i=0;i<18;i++){
+    const e = h("div",{className:"particle ember"+(i%3===0?" red":"")});
+    e.style.left = ((i*17+5)%96)+"%";
+    e.style.setProperty("--sz",(3+(i%5))+"px");
+    e.style.setProperty("--dur",(12+(i%9)*1.9)+"s");
+    e.style.setProperty("--delay",(-i*1.3)+"s");
+    e.style.setProperty("--sway",(i%2===0?1:-1)*(14+(i%4)*10)+"px");
+    e.style.setProperty("--op",(0.28+(i%3)*0.14).toFixed(2));
+    pl.append(e);
+  }
+  // Papas fritas y estrellas sutiles flotando
+  for(let i=0;i<8;i++){
+    const isFry = i%2===0;
+    const node = h("div",{className:"particle "+(isFry?"fry-float":"star-float")});
+    node.style.left = ((i*13+7)%92)+"%";
+    node.style.setProperty("--sz",(isFry?16+(i%3)*4:12+(i%3)*3)+"px");
+    node.style.setProperty("--dur",(20+(i%4)*4)+"s");
+    node.style.setProperty("--delay",(-i*3.2)+"s");
+    node.style.setProperty("--sway",(i%2===0?1:-1)*22+"px");
+    node.style.setProperty("--op",isFry?"0.13":"0.18");
+    node.style.color = isFry ? "var(--acento)" : (i%3===0 ? "var(--boton)" : "var(--texto)");
+    if(isFry){
+      node.append(sv("svg",{viewBox:"0 0 12 40"},
+        sv("rect",{x:"2",y:"2",width:"8",height:"36",rx:"3",fill:"currentColor"})
+      ));
+    }else{
+      node.append(starIcon());
+    }
+    pl.append(node);
+  }
+  decor.replaceChildren(wm1,wm2,wm3,wm4,pl);
 }
 
-function campo(obj,k,etiqueta,tipo="input"){
+function foodIcon(titulo){
+  const t = titulo.toLowerCase();
+  // Cono Mexicano
+  if(t.includes("mexican")){
+    return sv("svg",{viewBox:"0 0 64 64"},
+      sv("path",{class:"anim-flame",d:"M16 40c-6-9 2-18 6-24 1 6 5 9 5 14 2-7 8-12 7-20 8 7 15 16 11 30z",fill:"var(--boton)"}),
+      sv("path",{class:"anim-flame-2",d:"M23 40c-3-6 2-12 5-16 1 4 4 6 4 10 2-4 5-7 5-11 4 5 7 10 4 17z",fill:"var(--acento)"}),
+      sv("g",{class:"anim-chili"},
+        sv("path",{d:"M18 46c8 6 20 8 28 2 2-1 1-4-1-4-7 0-16-4-23-9-3-2-7 7-4 11z",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"2"}),
+        sv("path",{d:"M20 35c-2-5 1-8 5-9",fill:"none",stroke:"var(--acento)","stroke-width":"2.5","stroke-linecap":"round"})
+      ),
+      sv("polygon",{class:"anim-spark",points:"48,14 50,18 54,19 50,21 48,25 46,21 42,19 46,18",fill:"var(--acento)"})
+    );
+  }
+  // Cono Strong (grill + humo + papas)
+  if(t.includes("strong")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("path",{class:"anim-steam-1",d:"M16 12c-3-4 3-6 0-10",fill:"none",stroke:"var(--texto)","stroke-width":"2","stroke-linecap":"round"}),
+      sv("path",{class:"anim-steam-2",d:"M25 11c3-4-3-6 0-10",fill:"none",stroke:"var(--acento)","stroke-width":"2","stroke-linecap":"round"}),
+      sv("path",{class:"anim-steam-3",d:"M33 12c-3-4 3-6 0-10",fill:"none",stroke:"var(--texto)","stroke-width":"2","stroke-linecap":"round"}),
+      sv("rect",{class:"anim-fry-1",x:"13",y:"13",width:"5",height:"15",rx:"2",fill:"var(--acento)",transform:"rotate(-12 15 20)"}),
+      sv("rect",{class:"anim-fry-2",x:"21",y:"11",width:"5",height:"16",rx:"2",fill:"var(--acento)"}),
+      sv("rect",{class:"anim-fry-3",x:"29",y:"13",width:"5",height:"15",rx:"2",fill:"var(--acento)",transform:"rotate(12 31 20)"}),
+      sv("path",{d:"M10 23h28L25.5 44a1.8 1.8 0 01-3 0z",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"1.8"}),
+      sv("path",{class:"anim-flame",d:"M24 30c-3 3-3 7 0 9 3-2 3-6 0-9z",fill:"var(--acento)"})
+    );
+  }
+  // Cono Jr (papas brincando)
+  if(t.includes("cono")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("rect",{class:"anim-fry-1",x:"12",y:"11",width:"5",height:"18",rx:"2",fill:"var(--acento)",transform:"rotate(-15 14 20)"}),
+      sv("rect",{class:"anim-fry-2",x:"19",y:"7",width:"5",height:"21",rx:"2",fill:"var(--acento)",transform:"rotate(-4 21 17)"}),
+      sv("rect",{class:"anim-fry-3",x:"26",y:"9",width:"5",height:"19",rx:"2",fill:"var(--acento)",transform:"rotate(7 28 18)"}),
+      sv("rect",{class:"anim-fry-4",x:"32",y:"13",width:"5",height:"16",rx:"2",fill:"var(--acento)",transform:"rotate(16 34 21)"}),
+      sv("path",{d:"M11 23h26L25.5 44a1.8 1.8 0 01-3 0z",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"1.8"}),
+      sv("line",{x1:"17",y1:"29",x2:"31",y2:"29",stroke:"var(--acento)","stroke-width":"2","stroke-linecap":"round"})
+    );
+  }
+  // Salsas (botella exprimiendo gota)
+  if(t.includes("salsa")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("g",{class:"anim-bottle"},
+        sv("path",{d:"M20 7h8l-1 6h-6z",fill:"var(--acento)"}),
+        sv("rect",{x:"16",y:"13",width:"16",height:"21",rx:"6",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"1.7"}),
+        sv("rect",{x:"18.5",y:"20",width:"11",height:"6",rx:"2",fill:"var(--acento)"})
+      ),
+      sv("path",{class:"anim-drop",d:"M24 34c-2.5 3-3 5.5 0 7 3-1.5 2.5-4 0-7z",fill:"var(--acento)"})
+    );
+  }
+  // Acompañantes (queso derritiéndose + destello)
+  if(t.includes("acompañ") || t.includes("acompan")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("path",{d:"M8 22L24 11l16 11v14a3 3 0 01-3 3H11a3 3 0 01-3-3z",fill:"var(--acento)",stroke:"var(--texto)","stroke-width":"1.6"}),
+      sv("path",{class:"anim-cheese",d:"M14 22v8a2.5 2.5 0 005 0v-8M27 22v11a2.5 2.5 0 005 0v-11",fill:"var(--boton)"}),
+      sv("circle",{cx:"17",cy:"35",r:"2",fill:"var(--fondo)",opacity:".35"}),
+      sv("polygon",{class:"anim-spark",points:"38,6 39.5,10 43.5,11.5 39.5,13 38,17 36.5,13 32.5,11.5 36.5,10",fill:"var(--texto)"})
+    );
+  }
+  // Perros calientes
+  if(t.includes("perro")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("g",{class:"anim-dog"},
+        sv("rect",{x:"6",y:"15",width:"36",height:"18",rx:"9",fill:"var(--acento)",stroke:"var(--texto)","stroke-width":"1.5"}),
+        sv("rect",{x:"4",y:"20",width:"40",height:"8",rx:"4",fill:"var(--boton)"}),
+        sv("path",{class:"anim-mustard",d:"M9 24c3-4 6 4 9 0s6 4 9 0 6 4 9 0",fill:"none",stroke:"var(--acento)","stroke-width":"2.4","stroke-linecap":"round"})
+      )
+    );
+  }
+  // Desgranados (maicitos saltando)
+  if(t.includes("desgranad")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("circle",{class:"anim-pop-1",cx:"16",cy:"16",r:"4.2",fill:"var(--acento)"}),
+      sv("circle",{class:"anim-pop-2",cx:"25",cy:"12",r:"4.6",fill:"var(--acento)"}),
+      sv("circle",{class:"anim-pop-3",cx:"33",cy:"17",r:"4",fill:"var(--acento)"}),
+      sv("circle",{class:"anim-pop-2",cx:"20",cy:"21",r:"3.8",fill:"var(--texto)"}),
+      sv("circle",{class:"anim-pop-1",cx:"29",cy:"22",r:"3.6",fill:"var(--acento)"}),
+      sv("path",{d:"M9 24h30l-4 15a4 4 0 01-4 3H17a4 4 0 01-4-3z",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"1.8"})
+    );
+  }
+  // Bowl (tazón humeante)
+  if(t.includes("bowl")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("path",{class:"anim-steam-1",d:"M16 17c-3-4 3-7 0-11",fill:"none",stroke:"var(--texto)","stroke-width":"2","stroke-linecap":"round"}),
+      sv("path",{class:"anim-steam-2",d:"M24 16c3-4-3-7 0-11",fill:"none",stroke:"var(--acento)","stroke-width":"2","stroke-linecap":"round"}),
+      sv("path",{class:"anim-steam-3",d:"M32 17c-3-4 3-7 0-11",fill:"none",stroke:"var(--texto)","stroke-width":"2","stroke-linecap":"round"}),
+      sv("ellipse",{cx:"24",cy:"22",rx:"16",ry:"4.5",fill:"var(--acento)"}),
+      sv("path",{d:"M8 22c0 12 7 19 16 19s16-7 16-19z",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"1.8"}),
+      sv("rect",{x:"15",y:"40",width:"18",height:"3.5",rx:"1.8",fill:"var(--texto)"})
+    );
+  }
+  // Salchipapas
+  if(t.includes("salchi")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("rect",{class:"anim-fry-1",x:"11",y:"15",width:"5",height:"15",rx:"2",fill:"var(--acento)",transform:"rotate(-18 13 22)"}),
+      sv("rect",{class:"anim-fry-3",x:"29",y:"14",width:"5",height:"16",rx:"2",fill:"var(--acento)",transform:"rotate(18 31 22)"}),
+      sv("circle",{class:"anim-pop-1",cx:"20",cy:"17",r:"4.5",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"1.4"}),
+      sv("circle",{class:"anim-pop-2",cx:"27",cy:"21",r:"4.5",fill:"var(--boton)",stroke:"var(--texto)","stroke-width":"1.4"}),
+      sv("path",{d:"M7 25h34l-3 12a4 4 0 01-4 3H14a4 4 0 01-4-3z",fill:"var(--texto)",opacity:".92"}),
+      sv("path",{d:"M12 29h24",stroke:"var(--boton)","stroke-width":"2.2","stroke-linecap":"round"})
+    );
+  }
+  // Picadas (llamas y brochetas)
+  if(t.includes("picad")){
+    return sv("svg",{viewBox:"0 0 48 48"},
+      sv("g",{class:"anim-skewer"},
+        sv("line",{x1:"10",y1:"36",x2:"38",y2:"10",stroke:"var(--texto)","stroke-width":"2.2","stroke-linecap":"round"}),
+        sv("circle",{cx:"19",cy:"27",r:"4.5",fill:"var(--boton)"}),
+        sv("rect",{x:"23",y:"17",width:"7.5",height:"7.5",rx:"2",fill:"var(--acento)",transform:"rotate(-40 27 21)"}),
+        sv("circle",{cx:"33",cy:"15",r:"3.8",fill:"var(--boton)"})
+      ),
+      sv("path",{class:"anim-flame",d:"M13 40c-2-5 1-8 3-11 2 3 4 6 2 11z",fill:"var(--acento)"}),
+      sv("path",{class:"anim-flame-2",d:"M33 41c-2-4 1-7 3-9 2 2 4 5 2 9z",fill:"var(--boton)"})
+    );
+  }
+  // Ícono genérico (estrella del grill)
+  return sv("svg",{viewBox:"0 0 48 48"},
+    sv("path",{class:"anim-flame",d:"M24 8c-8 10-12 18-10 26 2 6 6 8 10 8s8-2 10-8c2-8-2-16-10-26z",fill:"var(--boton)"}),
+    sv("path",{class:"anim-flame-2",d:"M24 19c-4 6-6 10-5 14 1 4 3 5 5 5s4-1 5-5c1-4-1-8-5-14z",fill:"var(--acento)"})
+  );
+}
+
+const makeExtraPill = texto => h("div",{className:"extra-wrap"},h("span",{className:"extra",textContent:texto}));
+
+function renderItemRow(x){
+  const isWeekend = /fin(es)?\s+de\s+semana/i.test(x.d||"");
+  const dots = x.p!=="" ? h("span",{className:"i-dots"}) : null;
+  if(dots) dots.setAttribute("aria-hidden","true");
+  const row = h("div",{className:"i"},
+    h("div",{className:"i-main"},
+      h("div",{className:"i-line"},
+        h("b",{textContent:x.n}),
+        dots,
+        x.p!=="" ? h("span",{className:"i-price",textContent:precio(x.p)}) : null
+      ),
+      x.d ? (isWeekend
+        ? h("span",{className:"wknd-tag",textContent:"★ "+x.d})
+        : h("p",{textContent:x.d})) : null
+    )
+  );
+  row.onclick = () => {
+    row.classList.remove("pop");
+    void row.offsetWidth;
+    row.classList.add("pop");
+  };
+  return row;
+}
+
+function buildSectionCard(s,i,opts={}){
+  const esLista = s.items.length>0 && s.items.every(x=>x.p===""&&!x.d);
+  const esSpotlight = !!opts.spotlight;
+  const esPicada = !!opts.tiers;
+
+  if(esSpotlight){
+    const x = s.items[0] || P(s.t,"",s.nota);
+    return h("section",{id:"s"+i,className:"card spotlight reveal"},
+      h("div",{className:"spot-badge"},splatIcon("red"),"Especialidad de la casa"),
+      h("div",{className:"spot-hero-icon"},foodIcon(s.t)),
+      h("div",{className:"sec-head centered"},
+        splatIcon("red"),
+        h("h2",{textContent:s.t}),
+        splatIcon("red r")
+      ),
+      (x.d || s.nota) ? h("p",{className:"spot-desc",textContent:x.d || s.nota}) : null,
+      x.p!=="" ? h("div",{className:"spot-price-wrap"},h("span",{className:"spot-price",textContent:precio(x.p)})) : null,
+      s.extra ? makeExtraPill(s.extra) : null
+    );
+  }
+
+  if(esLista){
+    return h("section",{id:"s"+i,className:"card list-card reveal"},
+      h("div",{className:"list-icon-top"},h("div",{className:"sec-icon"},foodIcon(s.t))),
+      h("div",{className:"sec-head centered"},
+        splatIcon(),
+        h("h2",{textContent:s.t}),
+        splatIcon("r")
+      ),
+      s.nota ? h("p",{className:"nota",textContent:s.nota}) : null,
+      h("div",{className:"chips"},...s.items.map(x=>{
+        const chip = h("div",{className:"chip-item",textContent:x.n});
+        chip.onclick = () => {
+          chip.classList.remove("pop");
+          void chip.offsetWidth;
+          chip.classList.add("pop");
+        };
+        return chip;
+      })),
+      s.extra ? makeExtraPill(s.extra) : null
+    );
+  }
+
+  if(esPicada){
+    return h("section",{id:"s"+i,className:"card span-wide reveal"},
+      h("div",{className:"sec-head"},
+        h("div",{className:"sec-icon"},foodIcon(s.t)),
+        h("h2",{textContent:s.t})
+      ),
+      s.nota ? h("p",{className:"nota",textContent:s.nota}) : null,
+      h("div",{className:"tier-grid"},...s.items.map(x=>{
+        const box = h("div",{className:"tier-box"},
+          h("div",{className:"tier-name",textContent:x.n}),
+          x.d ? h("p",{className:"tier-desc",textContent:x.d}) : null,
+          x.p!=="" ? h("div",{className:"tier-price",textContent:precio(x.p)}) : null
+        );
+        box.onclick = () => {
+          box.classList.remove("pop");
+          void box.offsetWidth;
+          box.classList.add("pop");
+        };
+        return box;
+      })),
+      s.extra ? makeExtraPill(s.extra) : null
+    );
+  }
+
+  return h("section",{id:"s"+i,className:"card reveal"},
+    h("div",{className:"sec-head"},
+      h("div",{className:"sec-icon"},foodIcon(s.t)),
+      h("h2",{textContent:s.t})
+    ),
+    s.nota ? h("p",{className:"nota",textContent:s.nota}) : null,
+    h("div",{className:"items-list"},...s.items.map(renderItemRow)),
+    s.extra ? makeExtraPill(s.extra) : null
+  );
+}
+
+function makeFlameDivider(){
+  const div = h("div",{className:"flame-divider reveal"},
+    h("span",{className:"line"}),
+    sv("svg",{viewBox:"0 0 36 36"},
+      sv("path",{class:"anim-flame",d:"M18 3c-7 9-11 15-9 22 1.5 5 5 8 9 8s7.5-3 9-8c2-7-2-13-9-22z",fill:"var(--boton)"}),
+      sv("path",{class:"anim-flame-2",d:"M18 14c-3.5 5-5.5 8.5-4.5 12.5 1 3 2.5 4.5 4.5 4.5s3.5-1.5 4.5-4.5c1-4-1-7.5-4.5-12.5z",fill:"var(--acento)"})
+    ),
+    h("span",{className:"line r"})
+  );
+  div.setAttribute("aria-hidden","true");
+  return div;
+}
+
+function safeCssUrl(raw){
+  if(!raw) return "";
+  const s = String(raw).trim();
+  if(!/^(https?:|data:image\/(png|jpeg|jpg|webp|gif);base64,|[\w./-]+\.(png|jpe?g|webp|gif)$)/i.test(s)) return "";
+  return s.replace(/["\\\n\r()]/g, ch => "\\"+ch);
+}
+
+let revealObs = null;
+let navObs = null;
+
+function setupObservers(){
+  if(revealObs) revealObs.disconnect();
+  if(navObs) navObs.disconnect();
+
+  const reveals = document.querySelectorAll(".reveal");
+  if(!dlg.open && "IntersectionObserver" in window){
+    revealObs = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          en.target.classList.add("visible");
+          revealObs.unobserve(en.target);
+        }
+      });
+    },{threshold:0.06,rootMargin:"0px 0px -16px 0px"});
+    reveals.forEach((el,idx)=>{
+      el.style.transitionDelay = Math.min(idx*45,220)+"ms";
+      revealObs.observe(el);
+    });
+  }else{
+    reveals.forEach(el=>el.classList.add("visible"));
+  }
+
+  const navBtns = [...document.querySelectorAll("#nav button")];
+  const sections = [...document.querySelectorAll("#menu section[id]")];
+  if(navBtns.length && sections.length && "IntersectionObserver" in window){
+    const map = new Map(navBtns.map(b=>[b.dataset.target,b]));
+    navObs = new IntersectionObserver(entries=>{
+      const vis = entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+      if(!vis.length) return;
+      const activeBtn = map.get(vis[0].target.id);
+      if(!activeBtn) return;
+      navBtns.forEach(b=>b.classList.toggle("active",b===activeBtn));
+      const nav = $("nav");
+      const targetLeft = activeBtn.offsetLeft - nav.clientWidth/2 + activeBtn.clientWidth/2;
+      nav.scrollTo({left:Math.max(0,targetLeft),behavior:"smooth"});
+    },{rootMargin:"-18% 0px -65% 0px",threshold:0});
+    sections.forEach(sec=>navObs.observe(sec));
+  }
+}
+
+function pintar(){
+  for(const k in carta.colores){
+    document.documentElement.style.setProperty("--"+k,carta.colores[k]);
+  }
+  const safeBg = safeCssUrl(carta.fondoImg);
+  const bgEl = $("bgImg");
+  if(safeBg){
+    bgEl.style.backgroundImage = `linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.78)),url("${safeBg}")`;
+    bgEl.classList.add("active");
+  }else{
+    bgEl.style.backgroundImage = "";
+    bgEl.classList.remove("active");
+  }
+
+  $("logo").src = carta.logo || "logo.png";
+  $("footLogo").src = carta.logo || "logo.png";
+  $("nombre").textContent = carta.nombre;
+  $("footName").textContent = carta.nombre;
+  document.title = "Carta | "+carta.nombre;
+
+  // Cinta animada con las secciones reales
+  const labels = carta.secciones.map(s=>s.t);
+  const tickerNodes = [...labels,...labels].map(label =>
+    h("span",{className:"ticker-item"},label,h("span",{className:"ticker-sep"},starIcon()))
+  );
+  $("ticker").replaceChildren(...tickerNodes);
+
+  // Barra de navegación fija
+  const navInner = h("div",{className:"nav-inner"},
+    ...carta.secciones.map((s,i)=>{
+      const b = btn(s.t,()=>$("s"+i)?.scrollIntoView({behavior:"smooth",block:"start"}));
+      b.dataset.target = "s"+i;
+      if(i===0) b.classList.add("active");
+      return b;
+    })
+  );
+  $("nav").replaceChildren(navInner);
+
+  // Organización inteligente y compatible con el editor Admin:
+  // Detecta las parejas clásicas (Cono Jr + Salsas | Cono Strong + Acompañantes),
+  // el destacado (Cono Mexicano), y acomoda el resto en un grid ordenado.
+  const idx = carta.secciones.map((s,i)=>({s,i}));
+  const findIdx = re => idx.find(x=>re.test(x.s.t));
+  const used = new Set();
+  const blocks = [];
+
+  const jr = findIdx(/cono\s*jr/i);
+  const strong = findIdx(/cono\s*strong/i);
+  const salsas = findIdx(/^salsas$/i);
+  const acomp = findIdx(/acompañ|acompan/i);
+
+  if(jr && strong){
+    const colL = h("div",{className:"pair-col"},buildSectionCard(jr.s,jr.i));
+    used.add(jr.i);
+    if(salsas){ colL.append(buildSectionCard(salsas.s,salsas.i)); used.add(salsas.i); }
+
+    const colR = h("div",{className:"pair-col"},buildSectionCard(strong.s,strong.i));
+    used.add(strong.i);
+    if(acomp){ colR.append(buildSectionCard(acomp.s,acomp.i)); used.add(acomp.i); }
+
+    blocks.push(h("div",{className:"pair-grid"},colL,colR));
+  }
+
+  const mexican = idx.find(x=>!used.has(x.i) && /mexican/i.test(x.s.t));
+  if(mexican){
+    blocks.push(buildSectionCard(mexican.s,mexican.i,{spotlight:true}));
+    used.add(mexican.i);
+    blocks.push(makeFlameDivider());
+  }else if(used.size){
+    blocks.push(makeFlameDivider());
+  }
+
+  const rest = idx.filter(x=>!used.has(x.i));
+  if(rest.length){
+    const grid = h("div",{className:"menu-grid"});
+    rest.forEach(({s,i})=>{
+      const isTierWide = /picad/i.test(s.t) && s.items.length>=3 && s.items.every(it=>!it.d);
+      grid.append(buildSectionCard(s,i,{tiers:isTierWide}));
+    });
+    blocks.push(grid);
+  }
+
+  $("menu").replaceChildren(...blocks);
+  setupObservers();
+}
+
+/* ===== Progreso de scroll y botón volver arriba ===== */
+window.addEventListener("scroll",()=>{
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - doc.clientHeight;
+  const pct = max>0 ? (window.scrollY/max)*100 : 0;
+  $("scrollBar").style.width = Math.min(100,Math.max(0,pct))+"%";
+  $("toTop").classList.toggle("show",window.scrollY>380);
+},{passive:true});
+$("toTop").onclick = () => window.scrollTo({top:0,behavior:"smooth"});
+
+/* ===== Editor Administrador (Supabase) ===== */
+let dirty = false;
+function campo(obj,k,etiqueta,tipo="input",onChange){
   const e=h(tipo,{value:obj[k],placeholder:etiqueta,ariaLabel:etiqueta});
-  e.oninput=()=>{obj[k]=e.value;pintar()};
+  e.oninput=()=>{obj[k]=e.value;dirty=true;if(onChange)onChange(e.value);pintar()};
   return e;
 }
 function imagen(k,etiqueta,max){
   const e=h("input",{type:"file",accept:"image/png,image/jpeg,image/webp"});
   e.onchange=async()=>{
-    const img=await createImageBitmap(e.files[0]), r=Math.min(1,max/Math.max(img.width,img.height));
-    const c=h("canvas",{width:img.width*r,height:img.height*r});
+    const file = e.files?.[0];
+    if(!file) return;
+    const img=await createImageBitmap(file), r=Math.min(1,max/Math.max(img.width,img.height));
+    const c=h("canvas",{width:Math.round(img.width*r),height:Math.round(img.height*r)});
     c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    carta[k]=c.toDataURL("image/webp",.8); pintar();
+    carta[k]=c.toDataURL("image/webp",.8);
+    dirty=true;
+    pintar();
   };
   return h("label",{},etiqueta,e);
 }
-const mover=(a,i,d)=>{const j=i+d;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];editor()}};
+const mover=(a,i,d)=>{const j=i+d;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];dirty=true;editor()}};
 const acciones=(a,i,que)=>h("div",{className:"fila"},btn("Subir",()=>mover(a,i,-1)),btn("Bajar",()=>mover(a,i,1)),
-  btn("Borrar "+que,()=>{if(confirm("¿Borrar "+que+"?")){a.splice(i,1);editor()}}));
+  btn("Borrar "+que,()=>{if(confirm("¿Borrar "+que+"?")){a.splice(i,1);dirty=true;editor()}}));
 
 let abierta=-1;
 function editor(){
@@ -124,26 +1636,48 @@ function editor(){
   const aviso=h("p",{role:"status"});
   dlg.replaceChildren(h("h3",{textContent:"Editar carta"}),
     campo(carta,"nombre","Nombre del negocio"),
-    h("div",{className:"fila"},...Object.keys(carta.colores).map(k=>{const c=campo(carta.colores,k,k);c.type="color";c.value=carta.colores[k];return h("label",{},k+" ",c)})),
-    imagen("logo","Cambiar logo",500), imagen("fondoImg","Imagen de fondo",1400),
-    btn("Quitar imagen de fondo",()=>{carta.fondoImg="";pintar()}),
+    h("div",{className:"fila"},...Object.keys(carta.colores).map(k=>{
+      const c=campo(carta.colores,k,k);
+      c.type="color";
+      c.value=carta.colores[k];
+      return h("label",{},k+" ",c);
+    })),
+    imagen("logo","Cambiar logo",500),
+    imagen("fondoImg","Imagen de fondo",1400),
+    btn("Quitar imagen de fondo",()=>{carta.fondoImg="";dirty=true;pintar()}),
     ...carta.secciones.map((s,i)=>{
-      const d=h("details",{open:i===abierta},h("summary",{textContent:s.t}),
-        campo(s,"t","Título de la sección"),campo(s,"nota","Descripción de la sección","textarea"),campo(s,"extra","Texto del adicional"),
+      const sum = h("summary",{textContent:s.t});
+      const d=h("details",{open:i===abierta},sum,
+        campo(s,"t","Título de la sección","input",val=>{sum.textContent=val||"Sin título"}),
+        campo(s,"nota","Descripción de la sección","textarea"),
+        campo(s,"extra","Texto del adicional"),
         acciones(carta.secciones,i,"sección"),
-        ...s.items.map((x,j)=>h("div",{className:"plato"},campo(x,"n","Nombre"),campo(x,"p","Precio (solo números)"),campo(x,"d","Descripción","textarea"),acciones(s.items,j,"plato"))),
-        btn("Agregar plato",()=>{s.items.push(P("Nuevo plato",""));abierta=i;editor()}));
+        ...s.items.map((x,j)=>h("div",{className:"plato"},
+          campo(x,"n","Nombre"),
+          campo(x,"p","Precio (solo números)"),
+          campo(x,"d","Descripción","textarea"),
+          acciones(s.items,j,"plato")
+        )),
+        btn("Agregar plato",()=>{s.items.push(P("Nuevo plato",""));abierta=i;dirty=true;editor()}));
       d.ontoggle=()=>{if(d.open)abierta=i};
       return d;
     }),
-    btn("Agregar sección",()=>{carta.secciones.push(S("Nueva sección",[]));abierta=carta.secciones.length-1;editor()}),
+    btn("Agregar sección",()=>{carta.secciones.push(S("Nueva sección",[]));abierta=carta.secciones.length-1;dirty=true;editor()}),
     h("div",{className:"barra"},h("div",{className:"fila"},
       btn("Guardar cambios",async()=>{
         aviso.textContent="Guardando…";
         const {data,error}=await db.from("carta").update({data:carta}).eq("id",1).select("id");
-        aviso.textContent=error||!data.length ? "No se guardó. Revisa la conexión y que tu usuario sea administrador." : "Cambios guardados.";
+        if(error||!data?.length){
+          aviso.textContent="No se guardó. Revisa la conexión y que tu usuario sea administrador.";
+        }else{
+          dirty=false;
+          aviso.textContent="Cambios guardados.";
+        }
       }),
-      btn("Cerrar editor",()=>location.reload()),
+      btn("Cerrar editor",()=>{
+        if(dirty && !confirm("Tienes cambios sin guardar. ¿Cerrar de todos modos?")) return;
+        location.reload();
+      }),
       btn("Cerrar sesión",async()=>{await db.auth.signOut();location.reload()})),aviso));
 }
 
@@ -152,7 +1686,7 @@ function login(){
   const clave=h("input",{type:"password",placeholder:"Contraseña",autocomplete:"current-password",required:true});
   const aviso=h("p",{role:"alert"});
   const f=h("form",{},h("h3",{textContent:"Ingresar"}),correo,clave,aviso,
-    h("div",{className:"fila"},h("button",{textContent:"Ingresar"}),btn("Cancelar",()=>dlg.close())));
+    h("div",{className:"fila"},h("button",{type:"submit",textContent:"Ingresar"}),btn("Cancelar",()=>dlg.close())));
   f.onsubmit=async ev=>{
     ev.preventDefault();
     const {error}=await db.auth.signInWithPassword({email:correo.value,password:clave.value});
@@ -161,7 +1695,9 @@ function login(){
   dlg.replaceChildren(f);
 }
 
-dlg.oncancel=e=>e.preventDefault();
+dlg.oncancel=e=>{
+  if(dirty){ e.preventDefault(); if(confirm("Tienes cambios sin guardar. ¿Cerrar de todos modos?")) dlg.close(); }
+};
 $("admin").onclick=async()=>{
   if(!db) return alert("Falta conectar Supabase. Sigue los pasos del README.");
   const {data}=await db.auth.getSession();
@@ -169,10 +1705,11 @@ $("admin").onclick=async()=>{
   dlg.showModal();
 };
 
+buildHeroDecor();
 pintar();
 if(db) db.from("carta").select("data").eq("id",1).single().then(({data})=>{
   if(data?.data?.secciones){carta=data.data;pintar()}
-});
+}).catch(()=>{});
 </script>
 </body>
 </html>
