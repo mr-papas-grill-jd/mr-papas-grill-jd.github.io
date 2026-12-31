@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta | Mr Papas & Grill JD</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#212121;--texto:#ffffff;--acento:#e8b423;--boton:#9b0a1e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fondo) center/cover fixed;color:var(--texto);font:400 15px/1.5 Poppins,system-ui,sans-serif}
+.w{max-width:960px;margin:auto;padding:24px 18px}
+header{text-align:center}
+header img{width:130px;border-radius:16px}
+h1{color:var(--acento);font-size:clamp(1.5rem,6vw,2.3rem);font-weight:800}
+nav{position:sticky;top:0;background:var(--fondo);display:flex;gap:8px;overflow-x:auto;padding:10px 18px;z-index:2}
+button,.b{font:500 .9rem Poppins,sans-serif;border:0;border-radius:99px;padding:8px 16px;background:var(--boton);color:#fff;cursor:pointer;white-space:nowrap}
+main{columns:2 340px;column-gap:40px}
+section{break-inside:avoid;margin-bottom:34px;scroll-margin-top:64px}
+h2{font-size:1.6rem;border-bottom:3px solid var(--acento);padding-bottom:4px}
+.nota{margin-top:6px;opacity:.85}
+.extra{display:inline-block;background:var(--boton);color:#fff;border-radius:99px;padding:3px 14px;margin-top:8px;font-weight:700}
+.i{display:flex;justify-content:space-between;gap:14px;margin-top:14px}
+.i b{font-weight:500;font-size:1.05rem}
+.i p{font-size:.85rem;opacity:.75}
+.i span{font-weight:700;color:var(--acento);white-space:nowrap}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.chips .i{margin-top:6px}
+footer{text-align:center;padding:20px}
+footer button{background:none;color:var(--texto);opacity:.5}
+dialog{width:min(640px,96vw);max-height:92vh;border:0;border-radius:16px;padding:18px;background:#fff;color:#222}
+dialog::backdrop{background:#000b}
+input,textarea{width:100%;font:inherit;padding:8px;border:1px solid #bbb;border-radius:8px;margin:3px 0}
+input[type=color]{width:60px;height:38px;padding:2px}
+details{border:1px solid #ddd;border-radius:10px;padding:8px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}
+.plato{border-top:2px dashed #ddd;padding:8px 0}
+.fila{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.barra{position:sticky;bottom:-18px;background:#fff;padding:10px 0}
+</style>
+</head>
+<body>
+<header class="w"><img id="logo" alt="Logo"><h1 id="nombre"></h1></header>
+<nav id="nav" aria-label="Secciones"></nav>
+<main class="w" id="menu"></main>
+<footer><button id="admin">Administrar</button></footer>
+<dialog id="dlg"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== PEGA AQUÍ TUS DATOS DE SUPABASE (ver README) =====
+const URL_SB = "";
+const CLAVE_PUBLICA = ""; // clave "anon" o "publishable". NUNCA la "service_role/secret"
+// ========================================================
+
+const P = (n,p,d="") => ({n,p,d});
+const S = (t,items,nota="",extra="") => ({t,items,nota,extra});
+const L = s => s.split(",").map(n => P(n.trim(),""));
+const salsas = "Papas, salchicha, queso costeño, salsas, maicito";
+
+let carta = {
+ nombre:"MR PAPAS & GRILL JD", logo:"logo.png", fondoImg:"",
+ colores:{fondo:"#212121",texto:"#ffffff",acento:"#e8b423",boton:"#9b0a1e"},
+ secciones:[
+  S("Cono Jr",[P("Pechuga a la plancha",20000),P("Lomo de cerdo a la plancha",21000),P("Lomo de cerdo ahumado",22000),P("Carne desmechada",22000)],"Mr Cono: base de papas fritas, queso costeño y papa ripio. Elige 1 proteína, 3 salsas y 1 acompañante.","Adicional $4.000"),
+  S("Cono Strong",[P("Chicharrón al barril",25000,"Fines de semana"),P("Pechuga con verduras salteadas",23000),P("Lomo de cerdo con verduras salteadas",24000),P("Costillas ahumadas",24000,"Fines de semana")],"Incluye la base de Mr Cono, 3 salsas y 1 acompañante.","Adicional $5.000"),
+  S("Salsas",L("Tomate,Mayonesa,Rosada,Tártara,Piña,Cheddar,Maíz dulce,Chipotle,Miel mostaza,BBQ,Ahumada")),
+  S("Acompañantes",L("Queso mozarella,Salchicha ranchera,Chorizo,Butifarra,Maíz tierno,Tocineta,Pico e gallo,Guacamole,Cubos de queso costeño"),"","Adicional $3.000"),
+  S("Cono Mexicano ¡Que chille!",[P("Cono Mexicano",27000,"Pechuga enchilada, salchicha suiza, queso costeño, guacamole, pico e gallo, nachos, tocineta, papas fritas, salsas cheddar y chipotle.")]),
+  S("Perros calientes",[P("Perro sencillo",6000,"Salchicha, queso, ripio, salsas, verdura."),P("Perro suizo",16000,"Salchicha suiza, queso, ripio, salsas, mozarella"),P("Perro hawaiano",15000,"Salchicha, queso mozarella, tocineta, piña en cubos, ripio, salsas"),P("Perro mexicano",19000,"Salchicha suiza, nachos, guacamole, pico e gallo, salsas, queso")]),
+  S("Desgranados",[P("Pollo",23000,"Papas, pechuga, ripio, salsas, queso, maicito, tocineta"),P("Lomo de cerdo",23000,"Papas, lomo, ripio, salsas, queso, maicito, tocineta"),P("4 carnes",26000,"Papas, lomo, pollo, chorizo, butifarra, ripio, salsas, queso, maicito, tocineta")]),
+  S("Bowl",[P("Pollo",19000,"Papas, pechuga, ripio, salsas, queso, topping"),P("Lomo de cerdo",20000,"Papas, lomo de cerdo, ripio, salsas, queso, topping"),P("Lomo ahumado",21000,"Papas, lomo ahumado, ripio, salsas, queso, topping")]),
+  S("Salchipapas",[P("Salchipapa sencilla",13000,"Papas, salchicha, queso costeño, salsas, lechuga"),P("Salchipapa especial",18000,salsas+", pico e gallo, tocineta"),P("Salchiranchera",20000,"Papas, salchicha, ranchera, queso costeño, salsas, maicito, verdura"),P("Salchipollo",20000,"Papas, salchicha, pechuga, queso costeño, salsas, maicito, verdura"),P("Salchisuiza",22000,"Papas, salchicha, suiza, queso costeño, salsas, maicito, verdura")]),
+  S("Picadas",[P("Personal",22000),P("2 personas",35000),P("3 personas",45000),P("4 personas",55000)],"Papas, pollo, lomo de cerdo, butifarra, chorizo, queso costeño, salsas, maicito, pico e gallo")
+ ]
+};
+
+const $ = id => document.getElementById(id);
+// Crea elementos sin innerHTML: el texto nunca se ejecuta como código
+const h = (tag,props={},...hijos) => { const e=Object.assign(document.createElement(tag),props); e.append(...hijos.filter(Boolean)); return e; };
+const btn = (t,f) => h("button",{type:"button",textContent:t,onclick:f});
+const precio = p => p!=="" && !isNaN(p) ? "$"+Number(p).toLocaleString("es-CO") : p;
+const db = URL_SB && CLAVE_PUBLICA ? supabase.createClient(URL_SB,CLAVE_PUBLICA,{auth:{storage:sessionStorage}}) : null;
+const dlg = $("dlg");
+
+function pintar(){
+  for(const k in carta.colores) document.documentElement.style.setProperty("--"+k,carta.colores[k]);
+  document.body.style.backgroundImage = carta.fondoImg ? `linear-gradient(#000a,#000a),url("${encodeURI(decodeURI(carta.fondoImg))}")` : "";
+  $("logo").src=carta.logo; $("nombre").textContent=carta.nombre;
+  $("nav").replaceChildren(...carta.secciones.map((s,i)=>btn(s.t,()=>$("s"+i).scrollIntoView({behavior:"smooth"}))));
+  $("menu").replaceChildren(...carta.secciones.map((s,i)=>{
+    const lista = s.items.every(x=>x.p===""&&!x.d);
+    return h("section",{id:"s"+i},h("h2",{textContent:s.t}),
+      s.nota&&h("p",{className:"nota",textContent:s.nota}),
+      h("div",{className:lista?"chips":""},...s.items.map(x=>h("div",{className:"i"},
+        h("div",{},h("b",{textContent:x.n}),x.d&&h("p",{textContent:x.d})),
+        h("span",{textContent:precio(x.p)})))),
+      s.extra&&h("div",{className:"extra",textContent:s.extra}));
+  }));
+}
+
+function campo(obj,k,etiqueta,tipo="input"){
+  const e=h(tipo,{value:obj[k],placeholder:etiqueta,ariaLabel:etiqueta});
+  e.oninput=()=>{obj[k]=e.value;pintar()};
+  return e;
+}
+function imagen(k,etiqueta,max){
+  const e=h("input",{type:"file",accept:"image/png,image/jpeg,image/webp"});
+  e.onchange=async()=>{
+    const img=await createImageBitmap(e.files[0]), r=Math.min(1,max/Math.max(img.width,img.height));
+    const c=h("canvas",{width:img.width*r,height:img.height*r});
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    carta[k]=c.toDataURL("image/webp",.8); pintar();
+  };
+  return h("label",{},etiqueta,e);
+}
+const mover=(a,i,d)=>{const j=i+d;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];editor()}};
+const acciones=(a,i,que)=>h("div",{className:"fila"},btn("Subir",()=>mover(a,i,-1)),btn("Bajar",()=>mover(a,i,1)),
+  btn("Borrar "+que,()=>{if(confirm("¿Borrar "+que+"?")){a.splice(i,1);editor()}}));
+
+let abierta=-1;
+function editor(){
+  pintar();
+  const aviso=h("p",{role:"status"});
+  dlg.replaceChildren(h("h3",{textContent:"Editar carta"}),
+    campo(carta,"nombre","Nombre del negocio"),
+    h("div",{className:"fila"},...Object.keys(carta.colores).map(k=>{const c=campo(carta.colores,k,k);c.type="color";c.value=carta.colores[k];return h("label",{},k+" ",c)})),
+    imagen("logo","Cambiar logo",500), imagen("fondoImg","Imagen de fondo",1400),
+    btn("Quitar imagen de fondo",()=>{carta.fondoImg="";pintar()}),
+    ...carta.secciones.map((s,i)=>{
+      const d=h("details",{open:i===abierta},h("summary",{textContent:s.t}),
+        campo(s,"t","Título de la sección"),campo(s,"nota","Descripción de la sección","textarea"),campo(s,"extra","Texto del adicional"),
+        acciones(carta.secciones,i,"sección"),
+        ...s.items.map((x,j)=>h("div",{className:"plato"},campo(x,"n","Nombre"),campo(x,"p","Precio (solo números)"),campo(x,"d","Descripción","textarea"),acciones(s.items,j,"plato"))),
+        btn("Agregar plato",()=>{s.items.push(P("Nuevo plato",""));abierta=i;editor()}));
+      d.ontoggle=()=>{if(d.open)abierta=i};
+      return d;
+    }),
+    btn("Agregar sección",()=>{carta.secciones.push(S("Nueva sección",[]));abierta=carta.secciones.length-1;editor()}),
+    h("div",{className:"barra"},h("div",{className:"fila"},
+      btn("Guardar cambios",async()=>{
+        aviso.textContent="Guardando…";
+        const {data,error}=await db.from("carta").update({data:carta}).eq("id",1).select("id");
+        aviso.textContent=error||!data.length ? "No se guardó. Revisa la conexión y que tu usuario sea administrador." : "Cambios guardados.";
+      }),
+      btn("Cerrar editor",()=>location.reload()),
+      btn("Cerrar sesión",async()=>{await db.auth.signOut();location.reload()})),aviso));
+}
+
+function login(){
+  const correo=h("input",{type:"email",placeholder:"Correo",autocomplete:"username",required:true});
+  const clave=h("input",{type:"password",placeholder:"Contraseña",autocomplete:"current-password",required:true});
+  const aviso=h("p",{role:"alert"});
+  const f=h("form",{},h("h3",{textContent:"Ingresar"}),correo,clave,aviso,
+    h("div",{className:"fila"},h("button",{textContent:"Ingresar"}),btn("Cancelar",()=>dlg.close())));
+  f.onsubmit=async ev=>{
+    ev.preventDefault();
+    const {error}=await db.auth.signInWithPassword({email:correo.value,password:clave.value});
+    if(error) aviso.textContent="Correo o contraseña incorrectos."; else editor();
+  };
+  dlg.replaceChildren(f);
+}
+
+dlg.oncancel=e=>e.preventDefault();
+$("admin").onclick=async()=>{
+  if(!db) return alert("Falta conectar Supabase. Sigue los pasos del README.");
+  const {data}=await db.auth.getSession();
+  data.session ? editor() : login();
+  dlg.showModal();
+};
+
+pintar();
+if(db) db.from("carta").select("data").eq("id",1).single().then(({data})=>{
+  if(data?.data?.secciones){carta=data.data;pintar()}
+});
+</script>
+</body>
+</html>
