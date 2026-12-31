@@ -1135,7 +1135,6 @@ summary::-webkit-details-marker{display:none}
       <img class="foot-logo" id="footLogo" src="logo.png" alt="Mr Papas & Grill JD" width="64" height="85">
       <div class="foot-name" id="footName"></div>
     </div>
-    <button id="admin" type="button">Administrar</button>
   </footer>
 </div>
 
@@ -1941,7 +1940,7 @@ function login(){
 dlg.oncancel=e=>{
   if(dirty){ e.preventDefault(); if(confirm("Tienes cambios sin guardar. ¿Cerrar de todos modos?")) dlg.close(); }
 };
-$("admin").onclick=async()=>{
+if($("admin")) $("admin").onclick=async()=>{
   if(db){
     const {data}=await db.auth.getSession();
     if(data.session){
