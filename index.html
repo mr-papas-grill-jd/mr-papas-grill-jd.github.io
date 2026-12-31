@@ -861,6 +861,52 @@ footer{
   letter-spacing:.12em;
   color:var(--acento);
 }
+.foot-social-label{
+  font-size:.76rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:color-mix(in srgb,var(--texto) 68%,transparent);
+  margin-top:8px;
+}
+.foot-social{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-top:10px;
+}
+.social-btn{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:color-mix(in srgb,var(--texto) 6%,var(--fondo));
+  border:1.5px solid color-mix(in srgb,var(--acento) 42%,transparent);
+  color:var(--texto);
+  text-decoration:none;
+  padding:0;
+  cursor:pointer;
+  transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease;
+}
+.social-btn svg{width:20px;height:20px;display:block}
+.social-btn:hover,.social-btn:focus-visible{
+  transform:translateY(-4px) scale(1.08);
+  background:var(--boton);
+  border-color:var(--acento);
+  color:var(--acento);
+  box-shadow:0 8px 20px color-mix(in srgb,var(--boton) 55%,transparent);
+}
+.social-btn:active{transform:scale(.94)}
+.foot-social-msg{
+  min-height:18px;
+  margin-top:8px;
+  font-size:.76rem;
+  color:var(--acento);
+  opacity:.9;
+}
 footer button#admin{
   background:color-mix(in srgb,var(--texto) 6%,transparent);
   border:1px solid color-mix(in srgb,var(--texto) 14%,transparent);
@@ -1135,6 +1181,9 @@ summary::-webkit-details-marker{display:none}
       <img class="foot-logo" id="footLogo" src="logo.png" alt="Mr Papas & Grill JD" width="64" height="85">
       <div class="foot-name" id="footName"></div>
     </div>
+    <div class="foot-social-label">Síguenos en nuestras redes</div>
+    <div class="foot-social" id="footSocial" aria-label="Redes sociales"></div>
+    <div class="foot-social-msg" id="footSocialMsg" role="status" aria-live="polite"></div>
   </footer>
 </div>
 
@@ -1156,6 +1205,7 @@ const baseSalchipapa = "Papas, salchicha, queso costeño, salsas, maicito";
 let carta = {
  nombre:"MR PAPAS & GRILL JD", logo:"logo.png", fondoImg:"",
  colores:{fondo:"#212121",texto:"#ffffff",acento:"#e8b423",boton:"#9b0a1e"},
+ redes:{facebook:"",instagram:"",tiktok:""},
  secciones:[
   S("Cono Mexicano ¡Que chille!",[P("Cono Mexicano",27000,"Pechuga enchilada, salchicha suiza, queso costeño, guacamole, pico e gallo, nachos, tocineta, papas fritas, salsas cheddar y chipotle.")]),
   S("Perros calientes",[P("Perro sencillo",6000,"Salchicha, queso, ripio, salsas, verdura."),P("Perro suizo",16000,"Salchicha suiza, queso, ripio, salsas, mozarella"),P("Perro hawaiano",15000,"Salchicha, queso mozarella, tocineta, piña en cubos, ripio, salsas"),P("Perro mexicano",19000,"Salchicha suiza, nachos, guacamole, pico e gallo, salsas, queso")]),
@@ -1516,6 +1566,50 @@ function makeFlameDivider(){
   return div;
 }
 
+const socialSvg = {
+  facebook: () => sv("svg",{viewBox:"0 0 24 24",fill:"currentColor"},
+    sv("path",{d:"M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z"})
+  ),
+  instagram: () => sv("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"},
+    sv("rect",{x:"3",y:"3",width:"18",height:"18",rx:"5"}),
+    sv("circle",{cx:"12",cy:"12",r:"4"}),
+    sv("circle",{cx:"17.5",cy:"6.5",r:"1",fill:"currentColor",stroke:"none"})
+  ),
+  tiktok: () => sv("svg",{viewBox:"0 0 24 24",fill:"currentColor"},
+    sv("path",{d:"M16.6 5.8A4.2 4.2 0 0114.8 3h-3.2v12.1a2.6 2.6 0 11-2.6-2.6c.3 0 .6 0 .9.1V9.3a5.8 5.8 0 105.9 5.8V9.2a7.3 7.3 0 004.2 1.3V7.4a4.2 4.2 0 01-3.4-1.6z"})
+  )
+};
+
+let socialMsgTimer = null;
+function renderSocials(){
+  const wrap = $("footSocial");
+  const msg = $("footSocialMsg");
+  if(!wrap) return;
+  const r = carta.redes || {};
+  const list = [
+    {k:"facebook",label:"Facebook"},
+    {k:"instagram",label:"Instagram"},
+    {k:"tiktok",label:"TikTok"}
+  ];
+  wrap.replaceChildren(...list.map(({k,label})=>{
+    const raw = (r[k]||"").trim();
+    const valid = /^https?:\/\//i.test(raw);
+    if(valid){
+      const a = h("a",{className:"social-btn",href:raw,target:"_blank",rel:"noopener noreferrer",title:label},socialSvg[k]());
+      a.setAttribute("aria-label",label);
+      return a;
+    }
+    const b = h("button",{type:"button",className:"social-btn",title:label,onclick:()=>{
+      if(!msg) return;
+      msg.textContent = "Próximamente en "+label;
+      clearTimeout(socialMsgTimer);
+      socialMsgTimer = setTimeout(()=>{ msg.textContent = ""; },2800);
+    }},socialSvg[k]());
+    b.setAttribute("aria-label",label);
+    return b;
+  }));
+}
+
 function safeCssUrl(raw){
   if(!raw) return "";
   const s = String(raw).trim();
@@ -1585,6 +1679,7 @@ function pintar(){
   $("nombre").textContent = carta.nombre;
   $("footName").textContent = carta.nombre;
   document.title = "Carta | "+carta.nombre;
+  renderSocials();
 
   // Cinta animada con las secciones reales
   const labels = carta.secciones.map(s=>s.t);
