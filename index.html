@@ -355,17 +355,51 @@ main#menu{
   padding-bottom:34px;
 }
 
-/* Bloque superior en pareja (fiel a la carta física) */
+/* ===== Bloque 1: MR CONO (Página 1 de la carta física) ===== */
+.group-block{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.group-header{
+  text-align:center;
+  padding:8px 12px 4px;
+}
+.group-title-row{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+.group-title-row h2{
+  font-size:clamp(1.45rem,5vw,2rem);
+  font-weight:900;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--texto);
+}
+.group-sub{
+  margin-top:8px;
+  font-size:.92rem;
+  line-height:1.55;
+  color:color-mix(in srgb,var(--texto) 86%,transparent);
+  max-width:560px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.group-sub strong{color:var(--acento);font-weight:600}
+
+/* Bloque en 2 columnas con línea divisoria vertical (fiel a ambas páginas físicas) */
 .pair-grid{
   display:grid;
   grid-template-columns:1fr;
-  gap:26px;
+  gap:24px;
   position:relative;
 }
 @media(min-width:820px){
   .pair-grid{
     grid-template-columns:1fr 1fr;
-    gap:42px;
+    gap:44px;
     align-items:start;
   }
   .pair-grid::after{
@@ -376,17 +410,17 @@ main#menu{
     left:50%;
     width:1.5px;
     transform:translateX(-50%);
-    background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--texto) 48%,transparent) 12%,color-mix(in srgb,var(--texto) 48%,transparent) 88%,transparent);
+    background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--texto) 50%,transparent) 8%,color-mix(in srgb,var(--texto) 50%,transparent) 92%,transparent);
     pointer-events:none;
   }
 }
 .pair-col{
   display:flex;
   flex-direction:column;
-  gap:18px;
+  gap:22px;
 }
 
-/* Grid de secciones normales */
+/* Grid de respaldo para secciones nuevas agregadas desde el editor */
 .menu-grid{
   display:grid;
   grid-template-columns:1fr;
@@ -495,14 +529,13 @@ section.card:hover{
   line-height:1.45;
 }
 
-/* ===== Ítems de menú ===== */
-.items-list{margin-top:8px}
+/* ===== Ítems de menú (con viñeta bigote/conito y línea vertical como las cartas físicas) ===== */
+.items-list{margin-top:10px}
 .i{
   display:flex;
-  justify-content:space-between;
-  align-items:baseline;
+  align-items:stretch;
   gap:10px;
-  padding:11px 8px;
+  padding:10px 8px;
   margin:2px -8px 0;
   border-radius:12px;
   border-bottom:1px solid color-mix(in srgb,var(--texto) 6%,transparent);
@@ -512,24 +545,36 @@ section.card:hover{
 .i:last-child{border-bottom:0}
 .i:hover{background:color-mix(in srgb,var(--acento) 8%,transparent);transform:translateX(3px)}
 .i.pop{animation:itemPop .48s ease}
-.i-main{flex:1;min-width:0}
-.i-line{display:flex;align-items:baseline;gap:8px}
-.i b{font-weight:600;font-size:1rem;color:var(--texto)}
-.i-dots{
-  flex:1;
-  min-width:16px;
-  border-bottom:1.5px dotted color-mix(in srgb,var(--acento) 35%,transparent);
-  transform:translateY(-3px);
+.i-bullet{
+  width:19px;
+  flex-shrink:0;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:4px;
+  color:var(--texto);
+  opacity:.88;
 }
+.i-bullet.mustache{width:22px;padding-top:6px}
+.i-bullet svg{width:100%;height:auto}
+.i-main{flex:1;min-width:0;align-self:center}
+.i b{font-weight:600;font-size:.98rem;color:var(--texto);line-height:1.3;display:inline}
 .i p{
-  font-size:.82rem;
+  font-size:.81rem;
   opacity:.74;
   margin-top:3px;
-  line-height:1.4;
+  line-height:1.38;
+}
+.i-price-col{
+  display:flex;
+  align-items:center;
+  padding-left:12px;
+  border-left:1.5px solid color-mix(in srgb,var(--texto) 32%,transparent);
+  flex-shrink:0;
 }
 .i-price{
   font-weight:800;
-  font-size:1rem;
+  font-size:.98rem;
   color:var(--acento);
   white-space:nowrap;
   letter-spacing:.01em;
@@ -538,21 +583,42 @@ section.card:hover{
   display:inline-flex;
   align-items:center;
   gap:4px;
-  margin-top:4px;
-  padding:2px 9px;
+  margin-left:6px;
+  margin-top:2px;
+  padding:1.5px 8px;
   border-radius:99px;
-  font-size:.7rem;
+  font-size:.69rem;
   font-weight:600;
+  vertical-align:middle;
   color:var(--acento);
   background:color-mix(in srgb,var(--acento) 12%,transparent);
   border:1px solid color-mix(in srgb,var(--acento) 38%,transparent);
 }
 
-/* ===== Pastilla roja ADICIONAL (fiel a la carta física, centrada y llamativa) ===== */
-.extra-wrap{
+/* ===== Franja de ADICIONAL integrada dentro de SU propia tarjeta ===== */
+.card-addon{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px dashed color-mix(in srgb,var(--acento) 34%,transparent);
   display:flex;
-  justify-content:center;
-  margin-top:16px;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.addon-label{
+  font-size:.8rem;
+  font-weight:600;
+  color:color-mix(in srgb,var(--texto) 78%,transparent);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.addon-label::before{
+  content:"";
+  width:6px;height:6px;border-radius:50%;
+  background:var(--acento);
+  flex-shrink:0;
 }
 .extra{
   position:relative;
@@ -560,19 +626,20 @@ section.card:hover{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:6px;
   background:var(--boton);
   color:var(--texto);
   border-radius:99px;
-  padding:8px 26px;
-  font-size:.96rem;
+  padding:5px 16px;
+  font-size:.86rem;
   font-weight:800;
   letter-spacing:.02em;
-  border:1px solid color-mix(in srgb,var(--acento) 32%,transparent);
-  box-shadow:0 6px 18px color-mix(in srgb,var(--boton) 55%,transparent);
+  white-space:nowrap;
+  border:1px solid color-mix(in srgb,var(--acento) 30%,transparent);
+  box-shadow:0 4px 12px color-mix(in srgb,var(--boton) 45%,transparent);
   transition:transform .2s ease;
 }
-.extra:hover{transform:scale(1.05)}
+.extra:hover{transform:scale(1.04)}
 .extra::after,.spot-price::after{
   content:"";
   position:absolute;
@@ -580,21 +647,8 @@ section.card:hover{
   width:70%;height:100%;
   background:linear-gradient(105deg,transparent,color-mix(in srgb,var(--texto) 32%,transparent),transparent);
   transform:skewX(-18deg);
-  animation:pillShimmer 4s ease-in-out infinite;
+  animation:pillShimmer 4.6s ease-in-out infinite;
   pointer-events:none;
-}
-.extra::before{
-  content:"+";
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:20px;height:20px;
-  border-radius:50%;
-  background:color-mix(in srgb,var(--acento) 22%,transparent);
-  color:var(--acento);
-  font-weight:900;
-  font-size:.95rem;
-  line-height:1;
 }
 
 /* ===== Listas de SALSAS y ACOMPAÑANTES (2 columnas verticales como la carta física) ===== */
@@ -736,55 +790,6 @@ section.card.spotlight .sec-head h2{
 }
 .flame-divider .line.r{background:linear-gradient(90deg,color-mix(in srgb,var(--acento) 65%,transparent),transparent)}
 .flame-divider svg{width:30px;height:30px;overflow:visible}
-
-/* ===== Tarjeta ancha con tamaños en mosaico (Picadas) ===== */
-@media(min-width:780px){
-  section.card.span-wide{grid-column:1 / -1}
-}
-.tier-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:16px;
-}
-@media(min-width:680px){
-  .tier-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-.tier-box{
-  position:relative;
-  background:color-mix(in srgb,var(--fondo) 60%,rgba(0,0,0,.3));
-  border:1px solid color-mix(in srgb,var(--acento) 26%,transparent);
-  border-radius:16px;
-  padding:14px 10px;
-  text-align:center;
-  cursor:pointer;
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-.tier-box:hover{
-  transform:translateY(-4px);
-  border-color:var(--acento);
-  box-shadow:0 8px 20px color-mix(in srgb,var(--acento) 18%,transparent);
-}
-.tier-box .tier-name{
-  font-size:.9rem;
-  font-weight:700;
-  color:var(--texto);
-}
-.tier-box .tier-desc{
-  font-size:.76rem;
-  opacity:.72;
-  margin-top:3px;
-}
-.tier-box .tier-price{
-  margin-top:6px;
-  display:inline-block;
-  padding:4px 12px;
-  border-radius:99px;
-  background:var(--boton);
-  color:var(--texto);
-  font-size:.95rem;
-  font-weight:800;
-}
 
 /* ===== Botón volver arriba ===== */
 .to-top{
@@ -1024,9 +1029,11 @@ summary{font-weight:700;cursor:pointer;padding:2px 0}
   section.card{padding:18px 14px 16px;border-radius:18px}
   .chips{column-gap:14px;padding:4px 2px}
   .chip-item{font-size:.87rem}
-  .extra{padding:8px 20px;font-size:.9rem}
-  .i b{font-size:.94rem}
-  .i-price{font-size:.94rem}
+  .extra{padding:5px 14px;font-size:.82rem}
+  .addon-label{font-size:.76rem}
+  .i b{font-size:.93rem}
+  .i-price{font-size:.92rem}
+  .i-price-col{padding-left:9px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -1342,23 +1349,36 @@ function foodIcon(titulo){
   );
 }
 
-const makeExtraPill = texto => h("div",{className:"extra-wrap"},h("span",{className:"extra",textContent:texto}));
+const makeMiniCone = () => sv("svg",{viewBox:"0 0 24 30"},
+  sv("rect",{x:"6",y:"2",width:"3",height:"10",rx:"1.2",fill:"var(--acento)",transform:"rotate(-14 7.5 7)"}),
+  sv("rect",{x:"10.5",y:"1",width:"3",height:"11",rx:"1.2",fill:"var(--acento)"}),
+  sv("rect",{x:"15",y:"3",width:"3",height:"9",rx:"1.2",fill:"var(--acento)",transform:"rotate(14 16.5 7.5)"}),
+  sv("path",{d:"M5 11h14l-6.2 17a.8.8 0 01-1.6 0z",fill:"currentColor"})
+);
 
-function renderItemRow(x){
+const makeAddonFooter = (texto, etiqueta="Adicional en esta sección") =>
+  h("div",{className:"card-addon"},
+    h("span",{className:"addon-label",textContent:etiqueta}),
+    h("span",{className:"extra",textContent:texto})
+  );
+
+function renderItemRow(x, bulletType="cone"){
   const isWeekend = /fin(es)?\s+de\s+semana/i.test(x.d||"");
-  const dots = x.p!=="" ? h("span",{className:"i-dots"}) : null;
-  if(dots) dots.setAttribute("aria-hidden","true");
+  const bullet = h("span",{className:"i-bullet"+(bulletType==="mustache"?" mustache":"")},
+    bulletType==="mustache" ? mustacheSvg() : makeMiniCone()
+  );
+  bullet.setAttribute("aria-hidden","true");
   const row = h("div",{className:"i"},
+    bullet,
     h("div",{className:"i-main"},
-      h("div",{className:"i-line"},
-        h("b",{textContent:x.n}),
-        dots,
-        x.p!=="" ? h("span",{className:"i-price",textContent:precio(x.p)}) : null
-      ),
+      h("b",{textContent:x.n}),
       x.d ? (isWeekend
         ? h("span",{className:"wknd-tag",textContent:"★ "+x.d})
         : h("p",{textContent:x.d})) : null
-    )
+    ),
+    x.p!=="" ? h("div",{className:"i-price-col"},
+      h("span",{className:"i-price",textContent:precio(x.p)})
+    ) : null
   );
   row.onclick = () => {
     row.classList.remove("pop");
@@ -1371,7 +1391,10 @@ function renderItemRow(x){
 function buildSectionCard(s,i,opts={}){
   const esLista = s.items.length>0 && s.items.every(x=>x.p===""&&!x.d);
   const esSpotlight = !!opts.spotlight;
-  const esPicada = !!opts.tiers;
+  const splatColor = opts.splat || "";
+  const bulletType = opts.bullet || "cone";
+  const hideNota = !!opts.hideNota;
+  const addonLabel = opts.addonLabel || "Adicional en esta sección";
 
   if(esSpotlight){
     const x = s.items[0] || P(s.t,"",s.nota);
@@ -1385,7 +1408,7 @@ function buildSectionCard(s,i,opts={}){
       ),
       (x.d || s.nota) ? h("p",{className:"spot-desc",textContent:x.d || s.nota}) : null,
       x.p!=="" ? h("div",{className:"spot-price-wrap"},h("span",{className:"spot-price",textContent:precio(x.p)})) : null,
-      s.extra ? makeExtraPill(s.extra) : null
+      s.extra ? makeAddonFooter(s.extra,addonLabel) : null
     );
   }
 
@@ -1397,7 +1420,7 @@ function buildSectionCard(s,i,opts={}){
         h("h2",{textContent:s.t}),
         splatIcon("r")
       ),
-      s.nota ? h("p",{className:"nota",textContent:s.nota}) : null,
+      (!hideNota && s.nota) ? h("p",{className:"nota",textContent:s.nota}) : null,
       h("div",{className:"chips"},...s.items.map(x=>{
         const chip = h("div",{className:"chip-item",textContent:x.n});
         chip.onclick = () => {
@@ -1407,42 +1430,20 @@ function buildSectionCard(s,i,opts={}){
         };
         return chip;
       })),
-      s.extra ? makeExtraPill(s.extra) : null
-    );
-  }
-
-  if(esPicada){
-    return h("section",{id:"s"+i,className:"card span-wide reveal"},
-      h("div",{className:"sec-head"},
-        h("div",{className:"sec-icon"},foodIcon(s.t)),
-        h("h2",{textContent:s.t})
-      ),
-      s.nota ? h("p",{className:"nota",textContent:s.nota}) : null,
-      h("div",{className:"tier-grid"},...s.items.map(x=>{
-        const box = h("div",{className:"tier-box"},
-          h("div",{className:"tier-name",textContent:x.n}),
-          x.d ? h("p",{className:"tier-desc",textContent:x.d}) : null,
-          x.p!=="" ? h("div",{className:"tier-price",textContent:precio(x.p)}) : null
-        );
-        box.onclick = () => {
-          box.classList.remove("pop");
-          void box.offsetWidth;
-          box.classList.add("pop");
-        };
-        return box;
-      })),
-      s.extra ? makeExtraPill(s.extra) : null
+      s.extra ? makeAddonFooter(s.extra,addonLabel) : null
     );
   }
 
   return h("section",{id:"s"+i,className:"card reveal"},
-    h("div",{className:"sec-head"},
-      h("div",{className:"sec-icon"},foodIcon(s.t)),
-      h("h2",{textContent:s.t})
+    h("div",{className:"sec-head centered"},
+      splatIcon(splatColor),
+      h("h2",{textContent:s.t}),
+      splatIcon(splatColor ? splatColor+" r" : "r"),
+      h("div",{className:"sec-icon",style:"margin-left:4px"},foodIcon(s.t))
     ),
-    s.nota ? h("p",{className:"nota",textContent:s.nota}) : null,
-    h("div",{className:"items-list"},...s.items.map(renderItemRow)),
-    s.extra ? makeExtraPill(s.extra) : null
+    (!hideNota && s.nota) ? h("p",{className:"nota",textContent:s.nota}) : null,
+    h("div",{className:"items-list"},...s.items.map(x=>renderItemRow(x,bulletType))),
+    s.extra ? makeAddonFooter(s.extra,addonLabel) : null
   );
 }
 
@@ -1547,9 +1548,10 @@ function pintar(){
   );
   $("nav").replaceChildren(navInner);
 
-  // Organización inteligente y compatible con el editor Admin:
-  // Detecta las parejas clásicas (Cono Jr + Salsas | Cono Strong + Acompañantes),
-  // el destacado (Cono Mexicano), y acomoda el resto en un grid ordenado.
+  // Organización exacta a las 2 cartas físicas:
+  // Bloque 1 (MR CONO): cabecera compartida -> [Cono Jr + Salsas | Cono Strong + Acompañantes] -> Cono Mexicano
+  // Bloque 2 (Resto del menú): [Perros + Desgranados + Bowl | Salchipapas + Picadas]
+  // Cualquier sección extra añadida en el editor se muestra abajo en un grid limpio.
   const idx = carta.secciones.map((s,i)=>({s,i}));
   const findIdx = re => idx.find(x=>re.test(x.s.t));
   const used = new Set();
@@ -1559,35 +1561,74 @@ function pintar(){
   const strong = findIdx(/cono\s*strong/i);
   const salsas = findIdx(/^salsas$/i);
   const acomp = findIdx(/acompañ|acompan/i);
+  const mexican = findIdx(/mexican/i);
 
   if(jr && strong){
-    const colL = h("div",{className:"pair-col"},buildSectionCard(jr.s,jr.i));
+    const mrConoHead = h("div",{className:"group-header reveal"},
+      h("div",{className:"group-title-row"},splatIcon(),h("h2",{textContent:"MR CONO"}),splatIcon("r")),
+      h("p",{className:"group-sub"},
+        "Base de papas fritas + queso costeño + papa ripio",
+        h("br"),
+        "Elige a tu gusto: ",
+        h("strong",{textContent:"1 proteína + 3 salsas + 1 acompañante"})
+      )
+    );
+
+    const colL = h("div",{className:"pair-col"},
+      buildSectionCard(jr.s,jr.i,{splat:"red",bullet:"mustache",hideNota:true,addonLabel:"Proteína adicional (Cono Jr)"})
+    );
     used.add(jr.i);
-    if(salsas){ colL.append(buildSectionCard(salsas.s,salsas.i)); used.add(salsas.i); }
+    if(salsas){
+      colL.append(buildSectionCard(salsas.s,salsas.i,{addonLabel:"Salsa adicional"}));
+      used.add(salsas.i);
+    }
 
-    const colR = h("div",{className:"pair-col"},buildSectionCard(strong.s,strong.i));
+    const colR = h("div",{className:"pair-col"},
+      buildSectionCard(strong.s,strong.i,{splat:"red",bullet:"mustache",hideNota:true,addonLabel:"Proteína adicional (Cono Strong)"})
+    );
     used.add(strong.i);
-    if(acomp){ colR.append(buildSectionCard(acomp.s,acomp.i)); used.add(acomp.i); }
+    if(acomp){
+      colR.append(buildSectionCard(acomp.s,acomp.i,{addonLabel:"Acompañante adicional"}));
+      used.add(acomp.i);
+    }
 
-    blocks.push(h("div",{className:"pair-grid"},colL,colR));
+    const group1 = h("div",{className:"group-block"},mrConoHead,h("div",{className:"pair-grid"},colL,colR));
+    if(mexican){
+      group1.append(buildSectionCard(mexican.s,mexican.i,{spotlight:true}));
+      used.add(mexican.i);
+    }
+    blocks.push(group1);
+    blocks.push(makeFlameDivider());
   }
 
-  const mexican = idx.find(x=>!used.has(x.i) && /mexican/i.test(x.s.t));
-  if(mexican){
-    blocks.push(buildSectionCard(mexican.s,mexican.i,{spotlight:true}));
-    used.add(mexican.i);
-    blocks.push(makeFlameDivider());
-  }else if(used.size){
-    blocks.push(makeFlameDivider());
+  // Página 2 exacta: Izquierda (Perros, Desgranados, Bowl) | Derecha (Salchipapas, Picadas)
+  const perros = idx.find(x=>!used.has(x.i) && /perro/i.test(x.s.t));
+  const desgran = idx.find(x=>!used.has(x.i) && /desgranad/i.test(x.s.t));
+  const bowl = idx.find(x=>!used.has(x.i) && /\bbowl\b/i.test(x.s.t));
+  const salchi = idx.find(x=>!used.has(x.i) && /salchi/i.test(x.s.t));
+  const picadas = idx.find(x=>!used.has(x.i) && /picad/i.test(x.s.t));
+
+  if(perros || desgran || bowl || salchi || picadas){
+    const p2L = h("div",{className:"pair-col"});
+    if(perros){ p2L.append(buildSectionCard(perros.s,perros.i,{splat:""})); used.add(perros.i); }
+    if(desgran){ p2L.append(buildSectionCard(desgran.s,desgran.i,{splat:"red"})); used.add(desgran.i); }
+    if(bowl){ p2L.append(buildSectionCard(bowl.s,bowl.i,{splat:""})); used.add(bowl.i); }
+
+    const p2R = h("div",{className:"pair-col"});
+    if(salchi){ p2R.append(buildSectionCard(salchi.s,salchi.i,{splat:"red"})); used.add(salchi.i); }
+    if(picadas){ p2R.append(buildSectionCard(picadas.s,picadas.i,{splat:""})); used.add(picadas.i); }
+
+    const p2Head = h("div",{className:"group-header reveal"},
+      h("div",{className:"group-title-row"},splatIcon(),h("h2",{textContent:"Nuestro Menú"}),splatIcon("r"))
+    );
+    blocks.push(h("div",{className:"group-block"},p2Head,h("div",{className:"pair-grid"},p2L,p2R)));
   }
 
+  // Secciones personalizadas que no estén en la estructura clásica
   const rest = idx.filter(x=>!used.has(x.i));
   if(rest.length){
     const grid = h("div",{className:"menu-grid"});
-    rest.forEach(({s,i})=>{
-      const isTierWide = /picad/i.test(s.t) && s.items.length>=3 && s.items.every(it=>!it.d);
-      grid.append(buildSectionCard(s,i,{tiers:isTierWide}));
-    });
+    rest.forEach(({s,i})=>grid.append(buildSectionCard(s,i)));
     blocks.push(grid);
   }
 
